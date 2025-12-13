@@ -3,502 +3,1335 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CCC_BootDeck</title>
+  <title>CCC_9급한국사_실록작전실</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=SUIT:wght@300;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --ink:#0b0b14;
+      --ink:#07070e;
+      --night:#04040a;
+      --paper:#efe7d2;
+      --paper2:#f6f0df;
+      --seal:#e3412f;
+      --jade:#7dffcf;
+      --gold:#f6d37a;
+      --stroke:rgba(255,255,255,.12);
       --glass:rgba(255,255,255,.08);
-      --stroke:rgba(255,255,255,.16);
-      --glow:rgba(145,255,224,.22);
+      --shadow: rgba(0,0,0,.42);
     }
     html,body{height:100%;}
     body{
-      font-family: "SUIT", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background:
-        radial-gradient(1200px 600px at 10% 10%, rgba(90,255,208,.12), transparent 60%),
-        radial-gradient(900px 500px at 90% 20%, rgba(160,120,255,.16), transparent 55%),
-        radial-gradient(1000px 800px at 60% 95%, rgba(255,120,180,.10), transparent 60%),
-        linear-gradient(180deg, #070711, #03030a 70%, #050513);
+        radial-gradient(1200px 700px at 10% 15%, rgba(125,255,207,.10), transparent 60%),
+        radial-gradient(900px 600px at 85% 20%, rgba(246,211,122,.10), transparent 58%),
+        radial-gradient(1100px 800px at 60% 95%, rgba(227,65,47,.08), transparent 60%),
+        linear-gradient(180deg, var(--ink), var(--night) 68%, #060612);
       color: rgba(255,255,255,.92);
       overflow-x:hidden;
+      font-family: "Noto Serif KR", serif;
     }
+    .mono{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;}
+    .serif2{font-family:"Gowun Batang", serif;}
+
+    /* Immersive textures */
     .grain{
       pointer-events:none;
       position:fixed; inset:0;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
       mix-blend-mode:overlay;
-      opacity:.16;
+      opacity:.14;
     }
-    .card{
-      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-      border: 1px solid var(--stroke);
-      box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+    .gridline{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity:.09;
+      mask-image: radial-gradient(circle at 50% 20%, rgba(0,0,0,1), rgba(0,0,0,.55), transparent 72%);
+    }
+
+    /* Cards: “lacquer + paper insert” */
+    .panel{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      box-shadow: 0 18px 50px var(--shadow), inset 0 1px 0 rgba(255,255,255,.08);
       backdrop-filter: blur(14px);
       border-radius: 22px;
     }
-    .mono{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;}
-    .titleGlow{
-      text-shadow: 0 0 18px rgba(120,255,220,.20), 0 0 48px rgba(160,120,255,.14);
+    .paper{
+      border-radius: 18px;
+      background:
+        radial-gradient(800px 240px at 10% 10%, rgba(246,240,223,.14), transparent 60%),
+        linear-gradient(180deg, rgba(239,231,210,.18), rgba(239,231,210,.08));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
     }
-    .neonLine{
-      height:1px;
-      background: linear-gradient(90deg, transparent, rgba(145,255,224,.55), rgba(160,120,255,.45), transparent);
-      opacity:.75;
+    .paperText{ color: rgba(255,255,255,.90); }
+    .muted{ color: rgba(255,255,255,.72); }
+
+    .sealBtn{
+      border:1px solid rgba(227,65,47,.42);
+      background: linear-gradient(180deg, rgba(227,65,47,.26), rgba(227,65,47,.14));
+      box-shadow: 0 0 0 2px rgba(227,65,47,.10) inset, 0 16px 32px rgba(0,0,0,.22);
+      transition: transform .12s ease, filter .12s ease;
     }
-    .chip{
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.20);
+    .sealBtn:hover{ transform: translateY(-1px); filter: brightness(1.07); }
+    .ghostBtn{
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
       transition: transform .12s ease, background .12s ease;
     }
-    .chip:hover{transform: translateY(-1px); background: rgba(255,255,255,.08);}
-    .imgbox{
-      position:relative;
-      overflow:hidden;
-      border-radius:18px;
-      border:1px solid rgba(255,255,255,.14);
-      background: rgba(0,0,0,.22);
-    }
-    .imgbox img{display:block; width:100%; height:100%; object-fit:cover;}
-    .imgTag{
-      position:absolute; left:10px; bottom:10px;
-      font-size:12px;
-      padding:4px 10px;
-      border-radius:999px;
-      background: rgba(0,0,0,.35);
-      border:1px solid rgba(255,255,255,.16);
-      color: rgba(255,255,255,.85);
-    }
+    .ghostBtn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); }
+
     .kbd{
       font-family:"JetBrains Mono";
       font-size:12px;
       padding:2px 8px;
-      border-radius:8px;
+      border-radius:10px;
       border:1px solid rgba(255,255,255,.18);
       background: rgba(255,255,255,.06);
-      color: rgba(255,255,255,.88);
+      color: rgba(255,255,255,.90);
     }
+
+    /* Kinetic title */
+    .title{
+      letter-spacing:-0.02em;
+      text-shadow: 0 0 18px rgba(125,255,207,.14), 0 0 52px rgba(246,211,122,.10);
+      animation: breathe 6.5s ease-in-out infinite;
+    }
+    @keyframes breathe{
+      0%,100%{ transform: translateY(0); filter: saturate(1); }
+      50%{ transform: translateY(-1px); filter: saturate(1.08); }
+    }
+    .stamp{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px dashed rgba(246,211,122,.38);
+      background: rgba(0,0,0,.18);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .stampDot{
+      width:10px; height:10px; border-radius:999px;
+      background: rgba(125,255,207,.9);
+      box-shadow: 0 0 16px rgba(125,255,207,.35);
+    }
+
+    /* Tabs */
+    .tab{ border:1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.18); }
+    .tabActive{ border-color: rgba(125,255,207,.44); background: rgba(125,255,207,.10); }
+
+    /* Image slots */
+    .imgbox{
+      position:relative; overflow:hidden;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      min-height: 132px;
+    }
+    .imgbox img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .imgTag{
+      position:absolute; left:10px; bottom:10px;
+      font-size:12px; padding:4px 10px; border-radius:999px;
+      background: rgba(0,0,0,.40);
+      border:1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.86);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Scrollbar */
     .scrollbar::-webkit-scrollbar{height:10px;width:10px}
     .scrollbar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:999px}
     .scrollbar::-webkit-scrollbar-track{background:transparent}
-    .btn{
-      border:1px solid rgba(255,255,255,.18);
-      background: rgba(0,0,0,.22);
-      transition: transform .12s ease, background .12s ease;
+
+    /* Focus mode */
+    body.focus .decor { display:none !important; }
+    body.focus .muted, body.focus .paperText { color: rgba(255,255,255,.88); }
+    body.focus .panel{ backdrop-filter: blur(18px); }
+
+    /* Toast */
+    .toast{
+      position:fixed; right:16px; bottom:16px;
+      padding:12px 14px; border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.38);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+      opacity:0; transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+      z-index:9999;
+      max-width: min(420px, 92vw);
     }
-    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10);}
-    .btnPrimary{
-      border:1px solid rgba(145,255,224,.38);
-      background: linear-gradient(90deg, rgba(145,255,224,.18), rgba(160,120,255,.16));
-      box-shadow: 0 0 0 2px rgba(145,255,224,.08) inset;
-    }
+    .toast.show{ opacity:1; transform: translateY(0); }
   </style>
 </head>
 
 <body class="min-h-screen">
   <div class="grain"></div>
+  <div class="gridline"></div>
 
-  <!-- Floating Control Panel (MANDATORY: reload + download) -->
-  <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1100px,92vw)]">
-    <div class="card px-4 py-3 flex items-center justify-between gap-3">
+  <!-- CONTROL PANEL (MANDATORY: reload + download) -->
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1180px,92vw)]">
+    <div class="panel px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-2xl grid place-items-center" style="background:rgba(145,255,224,.12); border:1px solid rgba(145,255,224,.25); box-shadow:0 0 0 2px rgba(145,255,224,.06) inset;">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <div class="w-10 h-10 rounded-2xl grid place-items-center"
+             style="background:rgba(246,211,122,.10); border:1px solid rgba(246,211,122,.22); box-shadow:0 0 0 2px rgba(246,211,122,.05) inset;">
+          <i class="fa-solid fa-scroll"></i>
         </div>
         <div>
-          <div class="mono text-[12px] opacity-80">Design Singularity</div>
-          <div class="font-bold tracking-tight">CCC Boot Deck</div>
+          <div class="mono text-[12px] opacity-80">Archive War Room • 9급 한국사</div>
+          <div class="font-bold tracking-tight">실록 작전실: 범위 압축 + 기출 감각</div>
         </div>
       </div>
 
       <div class="flex items-center gap-2">
-        <button class="btn px-3 py-2 rounded-xl text-sm" onclick="location.reload()">
+        <div class="hidden md:flex items-center gap-2 mr-1">
+          <span class="stamp mono text-xs">
+            <span class="stampDot"></span>
+            <span>오늘 목표</span>
+            <span class="opacity-80" id="todayGoalMini">—</span>
+          </span>
+          <span class="stamp mono text-xs">
+            <i class="fa-solid fa-hourglass-half opacity-80"></i>
+            <span id="ddayMini">D-?</span>
+          </span>
+        </div>
+
+        <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="toggleFocus()">
+          <i class="fa-solid fa-bullseye mr-2"></i>Focus
+        </button>
+
+        <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="location.reload()">
           <i class="fa-solid fa-rotate-right mr-2"></i>Reload
         </button>
 
-        <button class="btn btnPrimary px-3 py-2 rounded-xl text-sm" onclick="downloadPage()">
+        <button class="ghostBtn sealBtn px-3 py-2 rounded-xl text-sm" onclick="downloadPage()">
           <i class="fa-solid fa-floppy-disk mr-2"></i>Save HTML
         </button>
 
-        <button class="btn px-3 py-2 rounded-xl text-sm" onclick="runImageGeneration()">
+        <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="runImageGeneration()">
           <i class="fa-regular fa-image mr-2"></i>Regenerate Images
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Background Visual Layer -->
-  <div class="fixed inset-0 -z-10 opacity-[0.22]">
-    <div class="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full blur-3xl" style="background:rgba(145,255,224,.16)"></div>
-    <div class="absolute top-24 -right-32 w-[520px] h-[520px] rounded-full blur-3xl" style="background:rgba(160,120,255,.16)"></div>
-    <div class="absolute -bottom-40 left-1/3 w-[640px] h-[640px] rounded-full blur-3xl" style="background:rgba(255,120,180,.12)"></div>
-  </div>
-
-  <main class="pt-28 pb-10 w-[min(1100px,92vw)] mx-auto">
-    <!-- Kinetic headline row -->
+  <main class="pt-28 pb-12 w-[min(1180px,92vw)] mx-auto">
+    <!-- HERO: Kinetic typography + Mission -->
     <section class="grid grid-cols-12 gap-4">
-      <div class="col-span-12 card p-6">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <div>
-            <div class="mono text-xs opacity-75">.ccc is live • one-shot trigger</div>
-            <h1 id="headline" class="text-4xl md:text-5xl font-extrabold tracking-tight titleGlow">
-              너의 무드를 UI로 번역하는 실험실 ✨
+      <div class="col-span-12 panel p-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.14] decor" style="pointer-events:none;">
+          <div class="absolute -top-24 -left-24 w-[560px] h-[560px] rounded-full blur-3xl" style="background:rgba(125,255,207,.16)"></div>
+          <div class="absolute top-24 -right-32 w-[520px] h-[520px] rounded-full blur-3xl" style="background:rgba(246,211,122,.14)"></div>
+          <div class="absolute -bottom-44 left-1/3 w-[700px] h-[700px] rounded-full blur-3xl" style="background:rgba(227,65,47,.10)"></div>
+        </div>
+
+        <div class="relative grid grid-cols-12 gap-4 items-end">
+          <div class="col-span-12 md:col-span-8">
+            <div class="mono text-xs opacity-75">.ccc is live • 실전 모드: “사료→포인트→문항” 루프</div>
+            <h1 class="title text-4xl md:text-5xl font-extrabold mt-2">
+              9급 한국사, <span style="color:rgba(246,211,122,.95)">실록</span>처럼 <span style="color:rgba(125,255,207,.95)">정리</span>해서
+              <span style="color:rgba(227,65,47,.92)">기출</span>로 찍어누르자 😈
             </h1>
-            <div class="mt-3 neonLine"></div>
-            <p class="mt-3 opacity-85 leading-relaxed">
-              여기서는 “내용”보다 <span class="font-semibold">분위기→형태</span>가 먼저야.
-              지금 기분(혹은 프로젝트 톤)을 찍으면, 그 톤에 맞는 화면 구조로 바로 변환해줄게 😊
+            <p class="mt-4 muted leading-relaxed">
+              여기 UI는 “공부 계획 앱”이 아니라 <strong>작전실</strong>이야.
+              네가 오늘 뭘 눌러야 점수가 오르는지, <strong>시대 흐름</strong>이 어디서 끊기는지,
+              <strong>오답 패턴</strong>이 뭐인지… 다 <strong>시각화</strong>로 보여줄 거야 ✨
             </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="kbd">시대사</span>
+              <span class="kbd">문화사</span>
+              <span class="kbd">정치/제도</span>
+              <span class="kbd">근현대</span>
+              <span class="kbd">기출 포인트</span>
+              <span class="kbd">오답노트</span>
+            </div>
           </div>
 
-          <div class="w-full md:w-[380px]">
-            <label class="mono text-xs opacity-75">Seed / Narrative</label>
-            <textarea id="seed" class="mt-2 w-full h-24 rounded-2xl bg-black/20 border border-white/15 p-3 outline-none focus:ring-2 focus:ring-emerald-300/25"
-              placeholder="예: 사이버펑크 공부방 / 고요한 새벽 루틴 / 발표 전 긴장감…"></textarea>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('사이버펑크 공부방')">사이버</button>
-              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('고요한 새벽 루틴')">고요</button>
-              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('발표 전 긴장감')">긴장</button>
-              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="applySeed()">Apply</button>
+          <div class="col-span-12 md:col-span-4">
+            <div class="paper p-4">
+              <div class="flex items-center justify-between">
+                <div class="mono text-xs opacity-80">Mission 설정</div>
+                <span class="mono text-xs opacity-70" id="savedBadge">local saved</span>
+              </div>
+
+              <div class="mt-3 grid grid-cols-2 gap-2">
+                <div>
+                  <label class="mono text-xs opacity-75">시험일(선택)</label>
+                  <input id="examDate" type="date"
+                    class="mt-2 w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-300/25" />
+                </div>
+                <div>
+                  <label class="mono text-xs opacity-75">오늘 목표(분)</label>
+                  <input id="todayGoal" type="number" min="10" step="10" placeholder="예: 120"
+                    class="mt-2 w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none focus:ring-2 focus:ring-emerald-300/25" />
+                </div>
+              </div>
+
+              <div class="mt-3 flex gap-2">
+                <button class="sealBtn px-3 py-2 rounded-xl text-sm w-full" onclick="saveMission()">
+                  <i class="fa-solid fa-stamp mr-2"></i>도장 찍기(저장)
+                </button>
+                <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="resetMission()">
+                  <i class="fa-solid fa-eraser mr-2"></i>Reset
+                </button>
+              </div>
+
+              <div class="mt-3 text-sm muted leading-relaxed">
+                팁: <strong>시험일</strong>을 넣으면 D-day가 자동 계산돼.
+                오늘 목표는 <strong>루틴 생성</strong>이랑 <strong>진도 게이지</strong>에 반영돼 😮
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bento grid -->
+    <!-- MAIN WAR ROOM: 3-column non-linear layout -->
     <section class="grid grid-cols-12 gap-4 mt-4">
-      <!-- Left: Command + mood dials -->
-      <div class="col-span-12 md:col-span-4 card p-5">
+      <!-- LEFT: Era map + quick filters -->
+      <aside class="col-span-12 md:col-span-3 panel p-5">
         <div class="flex items-center justify-between">
-          <h2 class="font-bold text-lg">Control Surface</h2>
-          <span class="mono text-xs opacity-70">v0.1</span>
+          <h2 class="font-bold text-lg">시대 레버</h2>
+          <span class="mono text-xs opacity-70">filter</span>
         </div>
-        <p class="mt-2 opacity-85 leading-relaxed">
-          지금은 <span class="font-semibold">부팅 덱</span>이야. 다음에 너가 <span class="kbd">.ccc 주제</span>로 던지면,
-          이 틀을 깨고 완전히 다른 비주얼 메타포로 다시 만들어줄게 😈
+        <p class="mt-2 muted leading-relaxed">
+          “전체를 쭉”이 아니라, <strong>약한 시대를 먼저</strong> 잡아야 해.
+          아래 버튼은 <strong>퀴즈/카드/오답</strong>까지 같이 필터링해줄 거야.
         </p>
 
-        <div class="mt-4 p-4 rounded-2xl border border-white/15 bg-black/20">
-          <div class="mono text-xs opacity-75">Key rule</div>
-          <div class="mt-2 text-sm leading-relaxed opacity-90">
-            다음 턴에도 프리스타일을 유지하려면 입력에 반드시 <span class="kbd">.ccc</span>가 들어가야 해.
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('선사')">선사</button>
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('삼국')">삼국</button>
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('통일신라/발해')">통일/발해</button>
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('고려')">고려</button>
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('조선')">조선</button>
+          <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="setEra('근현대')">근현대</button>
+          <button class="sealBtn px-3 py-2 rounded-xl text-sm col-span-2" onclick="setEra('전체')">
+            <i class="fa-solid fa-layer-group mr-2"></i>전체 보기
+          </button>
+        </div>
+
+        <div class="mt-5 paper p-4">
+          <div class="mono text-xs opacity-80">현재 선택</div>
+          <div class="mt-2 flex items-center justify-between">
+            <div class="text-base font-semibold" id="eraLabel">전체</div>
+            <div class="mono text-xs opacity-75" id="quizHint">퀴즈: 전체 풀</div>
+          </div>
+          <div class="mt-3 text-sm muted leading-relaxed">
+            선택한 시대의 <strong>대표 키워드</strong>가 아래 “기억 카드”에 우선 반영돼.
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">시각 자료 슬롯</h3>
+            <span class="mono text-xs opacity-70">AI slots</span>
+          </div>
+          <div class="mt-3 grid grid-cols-1 gap-3">
+            <div class="imgbox">
+              <img id="img_hanji" alt="hanji texture" />
+              <div class="imgTag mono">hanji texture</div>
+            </div>
+            <div class="imgbox">
+              <img id="img_map" alt="map layer" />
+              <div class="imgTag mono">historical map</div>
+            </div>
+            <div class="imgbox">
+              <img id="img_seal" alt="seal stamp" />
+              <div class="imgTag mono">red seal</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: Tabs (Quiz / Cards / Roadmap / Content) -->
+      <section class="col-span-12 md:col-span-6 panel p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-bold text-lg">작전 테이블</h2>
+          <div class="mono text-xs opacity-70">
+            <span id="stateLine">상태: 준비</span>
+          </div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button class="tab tabActive px-3 py-2 rounded-xl text-sm" data-tab="quiz" onclick="openTab('quiz', this)">
+            <i class="fa-solid fa-circle-question mr-2"></i>퀴즈
+          </button>
+          <button class="tab px-3 py-2 rounded-xl text-sm" data-tab="cards" onclick="openTab('cards', this)">
+            <i class="fa-solid fa-layer-group mr-2"></i>기억 카드
+          </button>
+          <button class="tab px-3 py-2 rounded-xl text-sm" data-tab="plan" onclick="openTab('plan', this)">
+            <i class="fa-solid fa-route mr-2"></i>오늘 루틴
+          </button>
+          <button class="tab px-3 py-2 rounded-xl text-sm" data-tab="lecture" onclick="openTab('lecture', this)">
+            <i class="fa-solid fa-feather-pointed mr-2"></i>핵심 아키텍처
+          </button>
+        </div>
+
+        <!-- TAB: QUIZ -->
+        <div id="tab_quiz" class="mt-4">
+          <div class="paper p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="mono text-xs opacity-80">Quick Drill</div>
+                <div class="text-xl font-bold serif2">기출 감각 “한 문제 한 칼”</div>
+              </div>
+              <button class="sealBtn px-3 py-2 rounded-xl text-sm" onclick="nextQuestion()">
+                <i class="fa-solid fa-dice mr-2"></i>새 문제
+              </button>
+            </div>
+
+            <div class="mt-4">
+              <div class="mono text-xs opacity-75">문항</div>
+              <div id="qText" class="mt-2 text-base leading-relaxed paperText"></div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-2" id="qChoices"></div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <div class="mono text-xs opacity-75">
+                <span id="qMeta">era: 전체</span>
+              </div>
+              <div class="mono text-xs opacity-75">
+                정확도 <span class="opacity-90" id="acc">0%</span> · 연속정답 <span class="opacity-90" id="streak">0</span>
+              </div>
+            </div>
+
+            <div class="mt-3 text-sm muted leading-relaxed">
+              맞혔으면 <strong>왜 그 보기만 맞는지</strong> 한 문장으로 속으로 설명해봐.
+              그게 바로 “개념이 붙는 순간”이거든 ✨
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="paper p-4">
+              <div class="mono text-xs opacity-80">오답 패턴</div>
+              <div class="mt-2 text-sm muted leading-relaxed">
+                오답은 자동으로 오른쪽 <strong>오답 봉인함</strong>에 들어가.
+                “틀린 이유”까지 적으면 진짜로 점수 올라 😮
+              </div>
+            </div>
+            <div class="paper p-4">
+              <div class="mono text-xs opacity-80">도장 규칙</div>
+              <div class="mt-2 text-sm muted leading-relaxed">
+                정답 클릭 → 즉시 판정.
+                로딩 이펙트 같은 건 안 해. <strong>바로</strong> 때려 박아야 시험 감각이 살아.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: CARDS (simple spaced repetition) -->
+        <div id="tab_cards" class="mt-4 hidden">
+          <div class="paper p-5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="mono text-xs opacity-80">Flash Deck</div>
+                <div class="text-xl font-bold serif2">기억 카드: 짧게, 자주, 정확히</div>
+              </div>
+              <div class="flex gap-2">
+                <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="addCardFromInput()">
+                  <i class="fa-solid fa-plus mr-2"></i>추가
+                </button>
+                <button class="sealBtn px-3 py-2 rounded-xl text-sm" onclick="drawCard()">
+                  <i class="fa-solid fa-shuffle mr-2"></i>한 장
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-3">
+              <div class="paper p-4">
+                <div class="mono text-xs opacity-80">새 카드 만들기</div>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <input id="newFront" placeholder="앞면(질문/키워드)" class="w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none"/>
+                  <input id="newBack" placeholder="뒷면(정답/설명)" class="w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none"/>
+                </div>
+                <div class="mt-2 text-sm muted">
+                  예: <strong>훈민정음 반포</strong> → <strong>세종, 1446</strong> (기본팩은 아래에 이미 깔아뒀어!)
+                </div>
+              </div>
+
+              <div class="panel p-5">
+                <div class="flex items-center justify-between">
+                  <div class="mono text-xs opacity-80">Now reviewing</div>
+                  <div class="mono text-xs opacity-70" id="cardMeta">era: 전체</div>
+                </div>
+
+                <div class="mt-3 text-2xl font-extrabold leading-snug" id="cardFront">셔플을 눌러봐 😈</div>
+                <div class="mt-3 paper p-4 hidden" id="cardBackWrap">
+                  <div class="mono text-xs opacity-75">정답</div>
+                  <div class="mt-2 text-base leading-relaxed" id="cardBack"></div>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="flipCard()">
+                    <i class="fa-solid fa-eye mr-2"></i>뒤집기
+                  </button>
+                  <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="gradeCard('again')">
+                    <i class="fa-solid fa-rotate-left mr-2"></i>Again
+                  </button>
+                  <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="gradeCard('good')">
+                    <i class="fa-solid fa-check mr-2"></i>Good
+                  </button>
+                  <button class="sealBtn px-3 py-2 rounded-xl text-sm" onclick="gradeCard('easy')">
+                    <i class="fa-solid fa-crown mr-2"></i>Easy
+                  </button>
+                </div>
+
+                <div class="mt-4 text-sm muted leading-relaxed">
+                  카드 채점은 아주 단순하게: again(오늘 재등장) / good(내일) / easy(3일 뒤).
+                  시험은 결국 <strong>회상 빈도</strong> 싸움이거든 ✨
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: PLAN -->
+        <div id="tab_plan" class="mt-4 hidden">
+          <div class="paper p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="mono text-xs opacity-80">Daily Routine Forge</div>
+                <div class="text-xl font-bold serif2">오늘 루틴: “흐름 + 회상”으로 끝내기</div>
+              </div>
+              <button class="sealBtn px-3 py-2 rounded-xl text-sm" onclick="generateRoutine()">
+                <i class="fa-solid fa-hammer mr-2"></i>루틴 생성
+              </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="paper p-4">
+                <div class="mono text-xs opacity-80">입력</div>
+                <div class="mt-2 grid grid-cols-2 gap-2">
+                  <input id="availMin" type="number" min="30" step="10" placeholder="가능 시간(분) 예: 120"
+                    class="w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none"/>
+                  <select id="mode" class="w-full rounded-2xl bg-black/20 border border-white/15 px-3 py-2 outline-none">
+                    <option value="balanced">밸런스</option>
+                    <option value="modern">근현대 강화</option>
+                    <option value="culture">문화사 강화</option>
+                    <option value="streak">문제풀이 집중</option>
+                  </select>
+                </div>
+                <div class="mt-2 text-sm muted">
+                  <strong>시대 레버</strong>에서 약한 시대를 골라놓고 생성하면 더 정확해져 😈
+                </div>
+              </div>
+
+              <div class="paper p-4">
+                <div class="mono text-xs opacity-80">원리(시험용)</div>
+                <div class="mt-2 text-sm muted leading-relaxed">
+                  1) <strong>흐름</strong>(연표/전개) 2) <strong>포인트</strong>(제도/용어) 3) <strong>회상</strong>(퀴즈/카드)
+                  이 3단 콤보가 “암기→문제” 변환을 제일 빨리 해줘.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 panel p-5">
+              <div class="flex items-center justify-between">
+                <div class="mono text-xs opacity-80">Generated</div>
+                <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="copyRoutine()">
+                  <i class="fa-regular fa-copy mr-2"></i>복사
+                </button>
+              </div>
+              <div class="mt-3 whitespace-pre-wrap leading-relaxed text-sm" id="routineOut">
+루틴 생성 버튼을 눌러봐 😊
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB: LECTURE / ARCHITECTURE (5 frameworks, dense highlights) -->
+        <div id="tab_lecture" class="mt-4 hidden">
+          <div class="paper p-5">
+            <div class="mono text-xs opacity-80">핵심 아키텍처</div>
+            <div class="text-xl font-bold serif2 mt-1">“한국사 점수”가 만들어지는 구조를 뜯어보자 🤔</div>
+            <p class="mt-3 muted leading-relaxed">
+              9급 한국사는 지식량도 중요하지만, 더 결정적인 건 <strong>연결 방식</strong>이야.
+              시대를 “외워서” 푸는 게 아니라, <strong>원인→과정→결과</strong>를 고리로 걸어두면
+              문항이 바뀌어도 흔들리지 않거든.
+            </p>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-3">
+            <div class="panel p-5">
+              <h3 class="text-lg font-extrabold">1) Historical Evolution & Paradigm Shifts</h3>
+              <p class="mt-2 muted leading-relaxed">
+                한국사는 <strong>왕조 교체</strong>만 보는 과목이 아니야. 시험은 자꾸 “체제의 전환점”을 묻거든.
+                예를 들어 <strong>삼국→통일신라</strong>는 단순 승리 스토리가 아니라, 통합 이후 <strong>지배 방식</strong>이
+                어떻게 바뀌는지가 핵심이야. 고려도 마찬가지야. “무신정변”은 사건 하나가 아니라
+                <strong>권력 구조의 재편</strong>이야. 조선은 <strong>제도 국가</strong>로서 관료제·법제·교육이 촘촘히 얽히고,
+                근현대는 <strong>국가의 주권</strong>과 <strong>근대 시스템</strong>이 동시에 흔들리면서, “사건”이 아니라
+                <strong>질서</strong> 자체가 바뀌는 구간이 연속으로 이어져.
+              </p>
+            </div>
+
+            <div class="panel p-5">
+              <h3 class="text-lg font-extrabold">2) Fundamental Mechanics & First Principles</h3>
+              <p class="mt-2 muted leading-relaxed">
+                시험에서 자주 깨지는 지점이 뭐냐면, “사실”은 외웠는데 <strong>왜 그 제도가 생겼는지</strong>를 모르는 거야.
+                <strong>전시과</strong>는 그냥 토지제도가 아니라, “국가가 관료를 어떻게 붙잡는가”의 답이고,
+                <strong>과거제</strong>는 지식시험이 아니라 “누가 권력에 들어오는가”를 정하는 필터야.
+                조선의 <strong>6조</strong>·<strong>의정부</strong>·<strong>삼사</strong> 같은 건 암기 대상으로 보이지만,
+                사실은 <strong>왕권 vs 신권</strong>의 균형 장치로 봐야 문항이 쉬워져.
+              </p>
+              <p class="mt-3 muted leading-relaxed">
+                여기서 작전 팁 하나: 용어를 외울 때 <strong>기능(무엇을 함)</strong> → <strong>대상(누구를 통제)</strong> →
+                <strong>맥락(왜 필요했음)</strong> 이 3줄만 적어두면, 보기형 문제에서 흔들림이 확 줄어들어 😈
+              </p>
+            </div>
+
+            <div class="panel p-5">
+              <h3 class="text-lg font-extrabold">3) Comparative Analysis & Differentiation</h3>
+              <p class="mt-2 muted leading-relaxed">
+                9급에서 많이 나오는 함정은 “비슷한데 다른 것”이야.
+                예를 들어 <strong>조선 전기 vs 후기</strong>는 정책 이름만 외우면 섞이기 쉬워.
+                그래서 비교는 <strong>인물</strong>보다 <strong>구조</strong>로 해야 해:
+                전기는 <strong>제도 정비</strong>의 성격이 강하고, 후기는 <strong>사회 변화</strong>(상업·신분·향촌 질서) 속에서
+                국가가 어떻게 반응하는지를 봐야 하거든.
+              </p>
+              <p class="mt-3 muted leading-relaxed">
+                또 근현대는 “단체 이름”이 쏟아져서 사람을 멘붕시키는데,
+                그때는 <strong>목표(자치? 독립? 계몽?)</strong> + <strong>방법(무장? 외교? 교육?)</strong> + <strong>기반(국내? 만주? 연해주?)</strong>
+                이 세 축으로 분류하면 한 번에 정리돼 ✨
+              </p>
+            </div>
+
+            <div class="panel p-5">
+              <h3 class="text-lg font-extrabold">4) Practical Applications & Case Studies</h3>
+              <p class="mt-2 muted leading-relaxed">
+                실전에서는 이렇게 써먹어:
+                (1) 문항을 보면 먼저 “<strong>시대의 냄새</strong>”를 맡아. 용어 하나, 제도 하나가 힌트야.
+                (2) 다음에 <strong>원인→결과</strong>로 연결해. “왜 이게 나왔지?”를 묻는 순간 오답률이 내려가.
+                (3) 마지막으로 보기에서 헷갈리면, <strong>대체 불가능한 키워드</strong>를 찾아.
+                예: “훈민정음”이면 세종·집현전·언문, “갑오개혁”이면 근대제도 개편·신분제 폐지 같은
+                그 시대의 ‘대표 서명’이 있거든.
+              </p>
+              <p class="mt-3 muted leading-relaxed">
+                이 UI에서 <strong>퀴즈</strong>를 맞히고 나면, 바로 <strong>오답 봉인함</strong>에 “왜 틀렸는지”를 적게 해놨어.
+                이 과정이 귀찮아 보여도, 사실 그게 <strong>점수 상승의 가속기</strong>야 😈
+              </p>
+            </div>
+
+            <div class="panel p-5">
+              <h3 class="text-lg font-extrabold">5) Critical Debates & Controversies</h3>
+              <p class="mt-2 muted leading-relaxed">
+                9급은 학술 논쟁을 길게 묻진 않지만, “<strong>해석의 갈림</strong>”이 생기는 지점은 자주 함정으로 써.
+                예를 들어 어떤 정책이 <strong>강화</strong>인지 <strong>완화</strong>인지,
+                어떤 운동이 <strong>자치</strong> 중심인지 <strong>독립</strong> 중심인지,
+                같은 단어라도 <strong>맥락</strong>이 바뀌면 의미가 달라지거든.
+              </p>
+              <p class="mt-3 muted leading-relaxed">
+                그래서 네가 해야 하는 건 “정답”을 외우는 게 아니라,
+                그 정답이 <strong>왜 정답일 수밖에 없는지</strong>를 한 문장으로 말할 수 있게 만드는 거야.
+                그 한 문장이 생기면, 보기 장난질이 와도 안 흔들려 ✨
+              </p>
+            </div>
+          </div>
+
+          <!-- MANDATORY visualization placeholder -->
+          <div class="mt-4 panel p-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="mono text-xs opacity-80">Dynamic Visualization (MANDATORY)</div>
+                <div class="text-lg font-extrabold">범위 레이더: “어디가 비었는지” 한 눈에</div>
+              </div>
+              <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="drawRadar()">
+                <i class="fa-solid fa-radar mr-2"></i>Recalc
+              </button>
+            </div>
+
+            <div data-component="visualization-placeholder"
+                 data-prompt="Radar chart of mastery by era + theme. Uses localStorage stats from quiz and flashcards. Highlight the currently selected era.">
+              <div class="mt-4 paper p-4">
+                <div class="mono text-xs opacity-80">Radar</div>
+                <canvas id="radar" width="900" height="520" style="width:100%; height:280px;"></canvas>
+                <div class="mt-2 text-sm muted">
+                  퀴즈 정답/오답 + 카드 채점이 쌓이면 레이더가 바뀌어. 즉, 이건 <strong>감</strong>이 아니라 <strong>데이터</strong>야 😈
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Mistake vault + Tasks + extra images -->
+      <aside class="col-span-12 md:col-span-3 panel p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg">오답 봉인함</h2>
+          <div class="flex gap-2">
+            <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="exportMistakes()">
+              <i class="fa-solid fa-file-export mr-2"></i>Export
+            </button>
+            <button class="ghostBtn px-3 py-2 rounded-xl text-sm" onclick="clearMistakes()">
+              <i class="fa-solid fa-trash mr-2"></i>Clear
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-2 muted leading-relaxed">
+          오답은 “삭제”가 아니라 <strong>봉인</strong>이야.
+          이유까지 적어두면 다음에 같은 유형이 오면 바로 풀려 😮
+        </p>
+
+        <div class="mt-4 paper p-4">
+          <div class="mono text-xs opacity-80">오답 메모</div>
+          <textarea id="mistakeNote" class="mt-2 w-full h-24 rounded-2xl bg-black/20 border border-white/15 p-3 outline-none"
+            placeholder="예: 조선 전기/후기 정책을 ‘목표-수단-배경’으로 분류 안 해서 섞였음"></textarea>
+          <div class="mt-3 flex gap-2">
+            <button class="sealBtn px-3 py-2 rounded-xl text-sm w-full" onclick="saveMistakeNote()">
+              <i class="fa-solid fa-lock mr-2"></i>봉인(저장)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 panel p-4">
+          <div class="flex items-center justify-between">
+            <div class="mono text-xs opacity-80">최근 오답</div>
+            <div class="mono text-xs opacity-70" id="mistakeCount">0</div>
+          </div>
+          <div class="mt-3 space-y-2 max-h-[220px] overflow-auto scrollbar pr-1" id="mistakeList"></div>
+        </div>
+
+        <div class="mt-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold">기출 슬라이드</h3>
+            <span class="mono text-xs opacity-70">horizontal</span>
+          </div>
+
+          <div class="mt-3 overflow-x-auto scrollbar">
+            <div class="min-w-[640px] grid grid-cols-12 gap-3">
+              <div class="col-span-4 paper p-4">
+                <div class="mono text-xs opacity-80">전략 A</div>
+                <div class="mt-2 text-sm muted leading-relaxed">
+                  <strong>연표 10분</strong> → <strong>제도 10분</strong> → <strong>문제 10분</strong> (짧게 3회전)
+                </div>
+              </div>
+              <div class="col-span-4 paper p-4">
+                <div class="mono text-xs opacity-80">전략 B</div>
+                <div class="mt-2 text-sm muted leading-relaxed">
+                  오답만 모아 <strong>유형</strong>으로 묶기: 토지/군역/교육/독립운동 축으로 정리
+                </div>
+              </div>
+              <div class="col-span-4 paper p-4">
+                <div class="mono text-xs opacity-80">전략 C</div>
+                <div class="mt-2 text-sm muted leading-relaxed">
+                  근현대는 <strong>단체</strong>를 “목표-방법-기반”으로 3칸 분류해서 암기량 절반으로 줄이기
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="mt-4">
           <div class="flex items-center justify-between">
-            <div class="mono text-xs opacity-75">Entropy (visual speed)</div>
-            <div class="mono text-xs opacity-70" id="entropyVal">0.55</div>
+            <h3 class="font-bold">시각 자료 슬롯</h3>
+            <span class="mono text-xs opacity-70">AI slots</span>
           </div>
-          <input id="entropy" type="range" min="0" max="1" step="0.01" value="0.55"
-            class="w-full mt-2 accent-emerald-300" />
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="chip px-3 py-1.5 rounded-full text-sm">Kinetic Type</span>
-            <span class="chip px-3 py-1.5 rounded-full text-sm">Bento Layout</span>
-            <span class="chip px-3 py-1.5 rounded-full text-sm">Canvas Viz</span>
-          </div>
-        </div>
-
-        <div class="mt-5 p-4 rounded-2xl border border-white/15 bg-black/20">
-          <div class="mono text-xs opacity-75">Next command examples</div>
-          <div class="mt-2 text-sm leading-relaxed opacity-90">
-            <div>• <span class="kbd">.ccc</span> 사이버펑크 공부방</div>
-            <div>• <span class="kbd">.ccc</span> 미니멀 루틴 대시보드</div>
-            <div>• <span class="kbd">.ccc</span> 시험 D-7 불안→집중 전환 UI</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Center: Visualization -->
-      <div class="col-span-12 md:col-span-5 card p-5">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-lg">Pulse Map</h2>
-          <span class="mono text-xs opacity-70">native canvas</span>
-        </div>
-        <p class="mt-2 opacity-85 leading-relaxed">
-          이 캔버스는 <span class="font-semibold">한 가지 데이터 포인트(Entropy)</span>를 시각화해.
-          값이 올라가면 입자들이 더 불안정해지고, 내려가면 더 정돈돼 😊
-        </p>
-        <div class="mt-4 imgbox" style="height:320px;">
-          <canvas id="viz" width="900" height="520" style="width:100%;height:100%;"></canvas>
-          <div class="imgTag mono">Visualization • no external libs</div>
-        </div>
-
-        <div class="mt-4 grid grid-cols-2 gap-3">
-          <div class="p-4 rounded-2xl border border-white/15 bg-black/20">
-            <div class="mono text-xs opacity-75">Signal</div>
-            <div class="mt-2 text-sm opacity-90 leading-relaxed">
-              마우스를 움직이면 연결선이 따라와. “몰입”을 시각적으로 느끼게 만드는 장치야.
+          <div class="mt-3 grid grid-cols-1 gap-3">
+            <div class="imgbox">
+              <img id="img_chronicle" alt="chronicle" />
+              <div class="imgTag mono">chronicle vibe</div>
             </div>
-          </div>
-          <div class="p-4 rounded-2xl border border-white/15 bg-black/20">
-            <div class="mono text-xs opacity-75">Design hint</div>
-            <div class="mt-2 text-sm opacity-90 leading-relaxed">
-              다음 턴에서 “감정/서사”를 주면, 이 시각화도 그 서사에 맞게 바꿀 수 있어.
+            <div class="imgbox">
+              <img id="img_celadon" alt="celadon" />
+              <div class="imgTag mono">celadon / culture</div>
+            </div>
+            <div class="imgbox">
+              <img id="img_modern" alt="modern" />
+              <div class="imgTag mono">modern era</div>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Right: Image bento gallery -->
-      <div class="col-span-12 md:col-span-3 card p-5">
-        <div class="flex items-center justify-between">
-          <h2 class="font-bold text-lg">Visual Tiles</h2>
-          <span class="mono text-xs opacity-70">AI slots</span>
-        </div>
-        <p class="mt-2 opacity-85 leading-relaxed">
-          아래는 “빈 이미지 슬롯”들이야. API 키가 연결되면 자동으로 채워져.
-        </p>
-
-        <div class="mt-4 grid grid-cols-1 gap-3">
-          <div class="imgbox" style="height:120px;">
-            <img id="img_bg1" alt="bg1" />
-            <div class="imgTag mono">bg texture</div>
-          </div>
-          <div class="imgbox" style="height:120px;">
-            <img id="img_bg2" alt="bg2" />
-            <div class="imgTag mono">glow layer</div>
-          </div>
-          <div class="imgbox" style="height:120px;">
-            <img id="img_key" alt="key" />
-            <div class="imgTag mono">key visual</div>
-          </div>
-          <div class="imgbox" style="height:120px;">
-            <img id="img_icon" alt="icon" />
-            <div class="imgTag mono">icon stamp</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Horizontal scroll strip -->
-    <section class="mt-4 card p-5">
-      <div class="flex items-center justify-between">
-        <h2 class="font-bold text-lg">Non-linear Strip</h2>
-        <span class="mono text-xs opacity-70">horizontal scroll</span>
-      </div>
-      <p class="mt-2 opacity-85 leading-relaxed">
-        세로로만 쌓지 말고, 정보의 흐름을 “가로”로도 열어두면 몰입이 달라져 😮
-      </p>
-
-      <div class="mt-4 overflow-x-auto scrollbar">
-        <div class="min-w-[960px] grid grid-cols-12 gap-3">
-          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
-            <div class="mono text-xs opacity-75">Frame A</div>
-            <div class="mt-2 text-sm opacity-90 leading-relaxed">
-              여기는 “서사 요약” 카드. 다음 턴에서 네가 준 문장 1개를 강하게 타이포로 박아.
-            </div>
-          </div>
-          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
-            <div class="mono text-xs opacity-75">Frame B</div>
-            <div class="mt-2 text-sm opacity-90 leading-relaxed">
-              여기는 “행동 트리거” 카드. 루틴/공부/업무라면 버튼 설계가 핵심이야.
-            </div>
-          </div>
-          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
-            <div class="mono text-xs opacity-75">Frame C</div>
-            <div class="mt-2 text-sm opacity-90 leading-relaxed">
-              여기는 “데이터 뷰” 카드. 체크리스트, 진행률, 타이머 같은 걸 자연스럽게 붙여.
-            </div>
-          </div>
-        </div>
-      </div>
+      </aside>
     </section>
   </main>
 
-  <script>
-    // ===== Reference Code Logic (kept compatible with the provided template) =====
-    const apiKey = ""; // Sandbox routing
-    const TARGET_MODEL = "gemini-2.5-flash-image-preview"; // No image loading indicators
+  <div id="toast" class="toast mono text-xs"></div>
 
-    const visualData = [
-      { id: "img_bg1", prompt: "abstract dark grain texture, subtle emerald glow, cinematic, high detail, no text" },
-      { id: "img_bg2", prompt: "soft neon aurora gradient texture, violet and teal, bokeh, high detail, no text" },
-      { id: "img_key", prompt: "futuristic bento UI key visual, holographic shapes, clean, high contrast, no text" },
-      { id: "img_icon", prompt: "minimal emblem icon, neon ink stamp style, cyber aesthetic, centered, no text" }
+  <script>
+    // =========================
+    // Local Study Engine (no external libs)
+    // =========================
+    const LS = {
+      mission: "ccc_krhist_mission",
+      stats: "ccc_krhist_stats",
+      mistakes: "ccc_krhist_mistakes",
+      cards: "ccc_krhist_cards",
+      era: "ccc_krhist_era"
+    };
+
+    const defaultMission = { examDate: "", todayGoal: 120 };
+    const defaultStats = { correct: 0, total: 0, streak: 0, byEra: {}, cardSeen: 0, cardGood: 0 };
+
+    const eraList = ["선사","삼국","통일신라/발해","고려","조선","근현대","전체"];
+    const themes = ["시대사","정치/제도","사회/경제","문화사","근현대"];
+
+    let currentEra = "전체";
+    let currentQ = null;
+    let currentCard = null;
+
+    function loadJSON(key, fallback){
+      try{
+        const v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : fallback;
+      }catch(e){ return fallback; }
+    }
+    function saveJSON(key, obj){
+      localStorage.setItem(key, JSON.stringify(obj));
+    }
+    function toast(msg){
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(()=> el.classList.remove("show"), 1700);
+    }
+
+    function toggleFocus(){
+      document.body.classList.toggle("focus");
+      toast(document.body.classList.contains("focus") ? "FOCUS ON" : "FOCUS OFF");
+    }
+
+    function setEra(era){
+      currentEra = era;
+      saveJSON(LS.era, era);
+      document.getElementById("eraLabel").textContent = era;
+      document.getElementById("quizHint").textContent = `퀴즈: ${era === "전체" ? "전체 풀" : era + " 우선"}`;
+      document.getElementById("qMeta").textContent = `era: ${era}`;
+      document.getElementById("cardMeta").textContent = `era: ${era}`;
+      toast(`시대 레버: ${era}`);
+      // refresh immediate content
+      nextQuestion();
+      drawCard();
+      drawRadar();
+    }
+
+    function saveMission(){
+      const examDate = document.getElementById("examDate").value || "";
+      const todayGoal = parseInt(document.getElementById("todayGoal").value || "120", 10);
+      const m = { examDate, todayGoal: isFinite(todayGoal) ? todayGoal : 120 };
+      saveJSON(LS.mission, m);
+      updateMissionUI();
+      toast("도장 완료: Mission 저장!");
+    }
+
+    function resetMission(){
+      saveJSON(LS.mission, defaultMission);
+      updateMissionUI();
+      toast("Mission reset");
+    }
+
+    function ddayString(examDate){
+      if(!examDate) return "D-?";
+      const today = new Date();
+      const d = new Date(examDate + "T00:00:00");
+      const diff = Math.ceil((d.getTime() - new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime()) / (1000*60*60*24));
+      if(isNaN(diff)) return "D-?";
+      if(diff > 0) return `D-${diff}`;
+      if(diff === 0) return "D-DAY";
+      return `D+${Math.abs(diff)}`;
+    }
+
+    function updateMissionUI(){
+      const m = loadJSON(LS.mission, defaultMission);
+      document.getElementById("examDate").value = m.examDate || "";
+      document.getElementById("todayGoal").value = m.todayGoal ?? 120;
+
+      const dd = ddayString(m.examDate || "");
+      document.getElementById("ddayMini").textContent = dd;
+      document.getElementById("todayGoalMini").textContent = (m.todayGoal ?? 120) + "m";
+      document.getElementById("savedBadge").textContent = "local saved ✓";
+      drawRadar();
+    }
+
+    // Tabs
+    function openTab(key, btn){
+      const tabs = ["quiz","cards","plan","lecture"];
+      tabs.forEach(t=>{
+        document.getElementById("tab_"+t).classList.toggle("hidden", t !== key);
+      });
+      document.querySelectorAll(".tab").forEach(el=> el.classList.remove("tabActive"));
+      btn.classList.add("tabActive");
+      document.getElementById("stateLine").textContent = "상태: " + (key === "quiz" ? "문제풀이" : key === "cards" ? "기억카드" : key === "plan" ? "루틴설계" : "구조이해");
+      if(key === "lecture") drawRadar();
+    }
+
+    // Question bank (sample, general knowledge)
+    const Q = [
+      { era:"조선", theme:"정치/제도", q:"조선의 감찰·언론 기능과 관련이 깊은 기구 조합으로 가장 적절한 것은?", c:["6조-의정부","삼사","훈련도감-어영청","집현전-홍문관"], a:1, explain:"삼사는 사헌부·사간원·홍문관(또는 홍문관 포함 언론 기능)으로 감찰/언론 핵심 축이야." },
+      { era:"조선", theme:"문화사", q:"훈민정음이 반포된 시기로 옳은 것은?", c:["1392","1446","1592","1894"], a:1, explain:"훈민정음 반포는 1446년(세종)으로 기억하면 돼." },
+      { era:"고려", theme:"정치/제도", q:"고려의 관리 등용 제도로 옳은 것은?", c:["과거제","천거제만 존재","음서 폐지","호패법"], a:0, explain:"고려는 과거제를 시행했고(광종), 음서도 병존했어." },
+      { era:"삼국", theme:"문화사", q:"삼국 시대 불교 공인에 대한 설명으로 옳은 것은?", c:["백제-침류왕","고구려-법흥왕","신라-소수림왕","고려-이차돈"], a:0, explain:"고구려 소수림왕, 백제 침류왕, 신라 법흥왕(이차돈 순교) 흐름으로 묶어봐." },
+      { era:"근현대", theme:"근현대", q:"갑오개혁과 관련된 내용으로 옳은 것은?", c:["신분제 폐지","훈련도감 설치","전시과 시행","의정부서사제 실시"], a:0, explain:"갑오개혁은 근대적 제도 개편과 신분제 폐지 등으로 대표돼." },
+      { era:"통일신라/발해", theme:"시대사", q:"발해에 대한 설명으로 옳은 것은?", c:["무왕의 대외 팽창","경덕왕의 국호 변경","광개토대왕의 영토 확장","성종의 12목 설치"], a:0, explain:"발해 무왕(대외 팽창), 문왕(제도 정비) 정도로 큰 줄기를 잡자." },
+      { era:"선사", theme:"시대사", q:"신석기 시대 생활 모습으로 옳은 것은?", c:["철제 농기구 사용","빗살무늬 토기 사용","서원 설립","광산 개발"], a:1, explain:"신석기는 빗살무늬 토기, 간석기, 정착/농경 시작 같은 키워드가 강해." }
     ];
 
-    function setPreset(text){
-      document.getElementById("seed").value = text;
-      applySeed();
-    }
-
-    function applySeed(){
-      const seed = (document.getElementById("seed").value || "").trim();
-      const h = document.getElementById("headline");
-      if(!seed){
-        h.textContent = "너의 무드를 UI로 번역하는 실험실 ✨";
-        return;
+    function pickQuestion(){
+      let pool = Q;
+      if(currentEra && currentEra !== "전체"){
+        const filtered = Q.filter(x=> x.era === currentEra);
+        if(filtered.length) pool = filtered;
       }
-      h.textContent = seed + " — CCC 변환 덱 ✨";
-
-      // Update prompts lightly based on seed (no external calls unless API key exists)
-      const s = seed.replace(/\s+/g, " ").slice(0, 120);
-      visualData[0].prompt = `abstract dark texture inspired by: ${s}, subtle glow, cinematic, no text`;
-      visualData[1].prompt = `atmospheric gradient layer inspired by: ${s}, teal violet palette, bokeh, no text`;
-      visualData[2].prompt = `hero key visual UI scene inspired by: ${s}, futuristic, clean, bento layout vibe, no text`;
-      visualData[3].prompt = `icon stamp inspired by: ${s}, minimal emblem, neon ink, no text`;
+      return pool[Math.floor(Math.random()*pool.length)];
     }
 
-    async function generateSingleImage(item) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${TARGET_MODEL}:generateContent?key=${apiKey}`;
-      const body = JSON.stringify({
-        contents: [{ parts: [{ text: item.prompt }] }],
-        generationConfig: { responseModalities: ["IMAGE"] }
+    function renderStats(){
+      const s = loadJSON(LS.stats, defaultStats);
+      const acc = s.total ? Math.round((s.correct/s.total)*100) : 0;
+      document.getElementById("acc").textContent = acc + "%";
+      document.getElementById("streak").textContent = s.streak;
+      document.getElementById("mistakeCount").textContent = (loadJSON(LS.mistakes, [])).length;
+    }
+
+    function nextQuestion(){
+      currentQ = pickQuestion();
+      document.getElementById("qText").textContent = currentQ.q;
+      document.getElementById("qMeta").textContent = `era: ${currentQ.era} · theme: ${currentQ.theme}`;
+      const holder = document.getElementById("qChoices");
+      holder.innerHTML = "";
+      currentQ.c.forEach((text, idx)=>{
+        const b = document.createElement("button");
+        b.className = "ghostBtn px-3 py-2 rounded-xl text-sm text-left";
+        b.innerHTML = `<span class="mono opacity-70 mr-2">${idx+1}.</span> ${text}`;
+        b.onclick = ()=> answer(idx);
+        holder.appendChild(b);
+      });
+      renderStats();
+    }
+
+    function answer(choiceIdx){
+      const s = loadJSON(LS.stats, defaultStats);
+      s.total += 1;
+      const correct = choiceIdx === currentQ.a;
+      if(correct){
+        s.correct += 1;
+        s.streak = (s.streak || 0) + 1;
+        bumpEra(s, currentQ.era, +1);
+        toast("정답! 도장 하나 추가 😈");
+      }else{
+        s.streak = 0;
+        bumpEra(s, currentQ.era, -1);
+        const ms = loadJSON(LS.mistakes, []);
+        ms.unshift({
+          t: new Date().toISOString(),
+          era: currentQ.era,
+          theme: currentQ.theme,
+          q: currentQ.q,
+          picked: currentQ.c[choiceIdx],
+          ans: currentQ.c[currentQ.a],
+          explain: currentQ.explain
+        });
+        saveJSON(LS.mistakes, ms.slice(0, 50));
+        toast("오답! 봉인함에 저장했어 😮");
+        renderMistakes();
+      }
+      saveJSON(LS.stats, s);
+      renderStats();
+      drawRadar();
+
+      // Visual feedback: tint buttons quickly (no fancy loaders)
+      const buttons = Array.from(document.getElementById("qChoices").querySelectorAll("button"));
+      buttons.forEach((b, idx)=>{
+        if(idx === currentQ.a) b.style.borderColor = "rgba(125,255,207,.55)";
+        if(idx === choiceIdx && !correct) b.style.borderColor = "rgba(227,65,47,.55)";
       });
 
-      try {
-        const imgEl = document.getElementById(item.id);
-
-        // Zero-Effect Policy: no skeleton/blur/fade while loading
-        const response = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body });
-        const result = await response.json();
-        const base64 = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-
-        if (base64 && imgEl) {
-          imgEl.src = `data:image/png;base64,${base64}`;
-          // Immediate Rendering: no transitions
-        }
-      } catch (e) { console.error(e); }
+      setTimeout(nextQuestion, 520);
     }
 
-    async function runImageGeneration() {
-      // If no apiKey, skip quietly (still valid as a template)
-      if(!apiKey) return;
-      if (typeof visualData !== "undefined" && visualData.length > 0) {
-        await Promise.all(visualData.map(item => generateSingleImage(item)));
+    function bumpEra(stats, era, delta){
+      if(!stats.byEra) stats.byEra = {};
+      if(!stats.byEra[era]) stats.byEra[era] = {score:0, seen:0};
+      stats.byEra[era].score += delta;
+      stats.byEra[era].seen += 1;
+    }
+
+    // Mistake vault
+    function renderMistakes(){
+      const ms = loadJSON(LS.mistakes, []);
+      document.getElementById("mistakeCount").textContent = ms.length;
+      const list = document.getElementById("mistakeList");
+      list.innerHTML = "";
+
+      const filtered = (currentEra && currentEra !== "전체")
+        ? ms.filter(x=> x.era === currentEra)
+        : ms;
+
+      if(!filtered.length){
+        const empty = document.createElement("div");
+        empty.className = "text-sm muted leading-relaxed";
+        empty.textContent = "아직 봉인된 오답이 없어. 이 상태 유지하자 😈";
+        list.appendChild(empty);
+        return;
       }
+
+      filtered.slice(0, 12).forEach((m)=>{
+        const card = document.createElement("div");
+        card.className = "paper p-3";
+        card.innerHTML = `
+          <div class="mono text-xs opacity-75">${new Date(m.t).toLocaleString()} · ${m.era} · ${m.theme}</div>
+          <div class="mt-2 text-sm leading-relaxed"><strong>Q.</strong> ${m.q}</div>
+          <div class="mt-2 text-sm muted"><strong>선택:</strong> ${m.picked}</div>
+          <div class="mt-1 text-sm"><strong>정답:</strong> ${m.ans}</div>
+          <div class="mt-2 text-sm muted leading-relaxed">${m.explain || ""}</div>
+        `;
+        list.appendChild(card);
+      });
     }
 
-    function downloadPage() {
-      const htmlContent = document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], {type: "text/html"});
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = document.title + ".html";
-      a.click();
+    function saveMistakeNote(){
+      const note = (document.getElementById("mistakeNote").value || "").trim();
+      if(!note){ toast("메모가 비었어 😗"); return; }
+      const ms = loadJSON(LS.mistakes, []);
+      ms.unshift({ t:new Date().toISOString(), era: currentEra, theme:"note", q:"(사용자 메모)", picked:"-", ans:"-", explain: note });
+      saveJSON(LS.mistakes, ms.slice(0, 50));
+      document.getElementById("mistakeNote").value = "";
+      renderMistakes();
+      drawRadar();
+      toast("메모 봉인 완료 🔒");
+    }
+    function clearMistakes(){
+      saveJSON(LS.mistakes, []);
+      renderMistakes();
+      drawRadar();
+      toast("봉인함 비움");
+    }
+    function exportMistakes(){
+      const ms = loadJSON(LS.mistakes, []);
+      const text = ms.map(m=>`[${m.t}] ${m.era}/${m.theme}\nQ: ${m.q}\nPick: ${m.picked}\nAns: ${m.ans}\nWhy: ${m.explain}\n---\n`).join("\n");
+      navigator.clipboard?.writeText(text);
+      toast("오답 텍스트 복사했어 ✨");
     }
 
-    // ===== Native Visualization (Canvas) =====
-    const canvas = document.getElementById("viz");
-    const ctx = canvas.getContext("2d");
-    let W = canvas.width, H = canvas.height;
+    // Routine
+    function generateRoutine(){
+      const m = loadJSON(LS.mission, defaultMission);
+      const avail = parseInt(document.getElementById("availMin").value || (m.todayGoal ?? 120), 10);
+      const mode = document.getElementById("mode").value;
 
-    function resizeCanvasToDisplaySize(){
+      const era = currentEra === "전체" ? "약한 시대(오답 많은 순)" : currentEra;
+      const blocks = [];
+      const t = isFinite(avail) ? avail : 120;
+
+      const base = (mode==="streak")
+        ? [["문제풀이", 0.55], ["오답정리", 0.25], ["회상카드", 0.20]]
+        : (mode==="modern")
+          ? [["근현대 흐름", 0.35], ["문제풀이", 0.40], ["오답정리", 0.15], ["회상카드", 0.10]]
+          : (mode==="culture")
+            ? [["문화사 포인트", 0.35], ["문제풀이", 0.35], ["오답정리", 0.15], ["회상카드", 0.15]]
+            : [["연표/흐름", 0.30], ["제도/용어", 0.25], ["문제풀이", 0.30], ["오답정리", 0.10], ["회상카드", 0.05]];
+
+      blocks.push(`오늘 루틴 (총 ${t}분) — 대상: ${era}`);
+      blocks.push(`- 시작 2분: 오늘 약점 1개 선언(예: '조선 후기 경제' / '독립운동 단체')`);
+      blocks.push("");
+
+      base.forEach(([name, ratio], idx)=>{
+        const mins = Math.max(8, Math.round(t*ratio/5)*5);
+        blocks.push(`${idx+1}. ${name} — ${mins}분`);
+        if(name.includes("연표")) blocks.push("   · 흐름을 '원인→전개→결과' 3줄로만 정리 (길게 쓰지 말기)");
+        if(name.includes("제도")) blocks.push("   · 용어는 '기능-대상-맥락' 3줄로 고정");
+        if(name.includes("문제")) blocks.push("   · 5문제 풀고, 틀리면 '왜 틀렸는지' 1문장 즉시 기록");
+        if(name.includes("오답")) blocks.push("   · 오답을 '비슷한 개념 구분 실패 / 시대 감각 실패 / 용어 기능 오해'로 라벨링");
+        if(name.includes("카드")) blocks.push("   · 10장만. Again이 나오면 그게 오늘의 승부처 😈");
+        blocks.push("");
+      });
+
+      blocks.push("마무리 3분: 오늘 배운 걸 '한 문장'으로 봉인하기 (예: '전시과는 관료 유지 장치다')");
+
+      document.getElementById("routineOut").textContent = blocks.join("\n");
+      toast("루틴 생성 완료 🔥");
+    }
+
+    function copyRoutine(){
+      const txt = document.getElementById("routineOut").textContent || "";
+      navigator.clipboard?.writeText(txt);
+      toast("루틴 복사 완료 ✨");
+    }
+
+    // Flashcards (simple SRS)
+    const baseCards = [
+      { era:"조선", front:"훈민정음 반포", back:"세종, 1446(훈민정음 해례본: 1446 간행으로 묶어 기억)", due:0 },
+      { era:"고려", front:"과거제 시작", back:"광종(관리 등용과 왕권 강화 흐름)", due:0 },
+      { era:"삼국", front:"불교 공인 순서", back:"고구려(소수림왕) → 백제(침류왕) → 신라(법흥왕, 이차돈)", due:0 },
+      { era:"근현대", front:"갑오개혁", back:"근대적 제도 개편, 신분제 폐지 등(큰 키워드로 먼저 잡기)", due:0 },
+      { era:"통일신라/발해", front:"발해 무왕", back:"대외 팽창(당·흑수말갈 등과의 관계 떠올리기)", due:0 },
+      { era:"선사", front:"신석기 키워드", back:"빗살무늬 토기, 간석기, 정착생활/농경 시작", due:0 }
+    ];
+
+    function ensureCards(){
+      const stored = loadJSON(LS.cards, null);
+      if(stored && Array.isArray(stored) && stored.length) return stored;
+      const seeded = baseCards.map(c=>({...c, id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()) }));
+      saveJSON(LS.cards, seeded);
+      return seeded;
+    }
+
+    function addCardFromInput(){
+      const f = (document.getElementById("newFront").value || "").trim();
+      const b = (document.getElementById("newBack").value || "").trim();
+      if(!f || !b){ toast("앞/뒷면 둘 다 적어줘 😊"); return; }
+      const cards = ensureCards();
+      cards.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()), era: currentEra==="전체" ? "전체" : currentEra, front:f, back:b, due:0 });
+      saveJSON(LS.cards, cards);
+      document.getElementById("newFront").value = "";
+      document.getElementById("newBack").value = "";
+      toast("카드 추가 완료 ✨");
+      drawCard();
+      drawRadar();
+    }
+
+    function eligibleCards(cards){
+      const now = Date.now();
+      let pool = cards.filter(c=> (c.due||0) <= now);
+      if(currentEra && currentEra !== "전체"){
+        const filtered = pool.filter(c=> c.era === currentEra || c.era === "전체");
+        if(filtered.length) pool = filtered;
+      }
+      return pool.length ? pool : cards;
+    }
+
+    function drawCard(){
+      const cards = ensureCards();
+      const pool = eligibleCards(cards);
+      currentCard = pool[Math.floor(Math.random()*pool.length)];
+      document.getElementById("cardFront").textContent = currentCard.front;
+      document.getElementById("cardBack").textContent = currentCard.back;
+      document.getElementById("cardBackWrap").classList.add("hidden");
+      document.getElementById("cardMeta").textContent = `era: ${currentEra === "전체" ? "전체" : currentEra} · card: ${currentCard.era}`;
+      const s = loadJSON(LS.stats, defaultStats);
+      s.cardSeen = (s.cardSeen||0) + 1;
+      saveJSON(LS.stats, s);
+      renderStats();
+      drawRadar();
+    }
+
+    function flipCard(){
+      if(!currentCard) return;
+      document.getElementById("cardBackWrap").classList.toggle("hidden");
+      toast("뒤집기");
+    }
+
+    function gradeCard(grade){
+      if(!currentCard) return;
+      const cards = ensureCards();
+      const idx = cards.findIndex(c=> c.id === currentCard.id);
+      if(idx < 0) return;
+
+      const now = Date.now();
+      const next = (grade === "again") ? now + 1000*60*10
+                 : (grade === "good")  ? now + 1000*60*60*24
+                 : now + 1000*60*60*24*3;
+
+      cards[idx].due = next;
+      saveJSON(LS.cards, cards);
+
+      const s = loadJSON(LS.stats, defaultStats);
+      if(grade !== "again") s.cardGood = (s.cardGood||0) + 1;
+      saveJSON(LS.stats, s);
+
+      toast(`카드: ${grade.toUpperCase()}`);
+      drawCard();
+    }
+
+    // Radar visualization
+    function scoreTo01(score){
+      // map roughly to 0..1
+      const v = (score + 6) / 12;
+      return Math.max(0.05, Math.min(0.95, v));
+    }
+
+    function drawRadar(){
+      const canvas = document.getElementById("radar");
+      if(!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      // DPR fit
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.max(1, window.devicePixelRatio || 1);
-      const w = Math.floor(rect.width * dpr);
-      const h = Math.floor(rect.height * dpr);
-      if(canvas.width !== w || canvas.height !== h){
-        canvas.width = w; canvas.height = h;
-      }
-      W = canvas.width; H = canvas.height;
-    }
+      const W = Math.floor(rect.width * dpr);
+      const H = Math.floor(280 * dpr);
+      if(canvas.width !== W || canvas.height !== H){ canvas.width = W; canvas.height = H; }
 
-    const entropyEl = document.getElementById("entropy");
-    const entropyValEl = document.getElementById("entropyVal");
+      const s = loadJSON(LS.stats, defaultStats);
+      const byEra = s.byEra || {};
+      const cards = ensureCards();
 
-    let mouse = {x:0, y:0};
-    window.addEventListener("mousemove", (e)=>{
-      const r = canvas.getBoundingClientRect();
-      const dpr = Math.max(1, window.devicePixelRatio || 1);
-      mouse.x = (e.clientX - r.left) * dpr;
-      mouse.y = (e.clientY - r.top) * dpr;
-    });
+      const labels = ["선사","삼국","통일신라/발해","고려","조선","근현대"];
+      const N = labels.length;
+      const cx = W/2, cy = H/2 + 10*dpr;
+      const R = Math.min(W, H) * 0.34;
 
-    const N = 80;
-    const pts = Array.from({length:N}, ()=>({
-      x: Math.random()*W,
-      y: Math.random()*H,
-      vx: (Math.random()-.5)*1.2,
-      vy: (Math.random()-.5)*1.2,
-      r: 1 + Math.random()*2.4
-    }));
-
-    function draw(){
-      resizeCanvasToDisplaySize();
-      const e = parseFloat(entropyEl.value);
-      entropyValEl.textContent = e.toFixed(2);
+      // build values from quiz + card density
+      const vals = labels.map(er=>{
+        const e = byEra[er] || {score:0, seen:0};
+        const qv = scoreTo01(e.score);
+        const cardCount = cards.filter(c=> c.era === er).length;
+        const cv = Math.min(0.95, 0.35 + cardCount*0.06);
+        // blend
+        return 0.6*qv + 0.4*cv;
+      });
 
       ctx.clearRect(0,0,W,H);
 
-      // background wash
-      const g = ctx.createRadialGradient(W*0.2,H*0.2,10,W*0.5,H*0.5,Math.max(W,H));
-      g.addColorStop(0, "rgba(145,255,224,0.10)");
-      g.addColorStop(0.5, "rgba(160,120,255,0.08)");
+      // background glow
+      const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W,H));
+      g.addColorStop(0, "rgba(125,255,207,0.12)");
+      g.addColorStop(0.45, "rgba(246,211,122,0.08)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0,0,W,H);
 
-      // update points
-      const speed = 0.6 + e*2.2;
-      for(const p of pts){
-        p.x += p.vx * speed;
-        p.y += p.vy * speed;
-
-        // gentle pull toward mouse when close
-        const dx = mouse.x - p.x, dy = mouse.y - p.y;
-        const dist = Math.hypot(dx,dy);
-        if(dist < 180){
-          p.vx += (dx/(dist+0.001))*0.003;
-          p.vy += (dy/(dist+0.001))*0.003;
+      // rings
+      for(let k=1;k<=4;k++){
+        const rr = (R*k/4);
+        ctx.strokeStyle = "rgba(255,255,255,0.10)";
+        ctx.lineWidth = 1*dpr;
+        ctx.beginPath();
+        for(let i=0;i<N;i++){
+          const a = (-Math.PI/2) + (i*2*Math.PI/N);
+          const x = cx + rr*Math.cos(a);
+          const y = cy + rr*Math.sin(a);
+          if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
         }
-
-        // edges
-        if(p.x<0||p.x>W) p.vx*=-1;
-        if(p.y<0||p.y>H) p.vy*=-1;
+        ctx.closePath();
+        ctx.stroke();
       }
 
-      // connections
+      // axes + labels
+      ctx.font = `${12*dpr}px JetBrains Mono`;
       for(let i=0;i<N;i++){
-        for(let j=i+1;j<N;j++){
-          const a = pts[i], b = pts[j];
-          const dx = a.x-b.x, dy=a.y-b.y;
-          const d = Math.hypot(dx,dy);
-          const link = 90 - e*30;
-          if(d < link){
-            const alpha = (1 - d/link) * (0.22 + e*0.12);
-            ctx.strokeStyle = `rgba(145,255,224,${alpha})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x,a.y);
-            ctx.lineTo(b.x,b.y);
-            ctx.stroke();
-          }
-        }
+        const a = (-Math.PI/2) + (i*2*Math.PI/N);
+        const x = cx + (R+18*dpr)*Math.cos(a);
+        const y = cy + (R+18*dpr)*Math.sin(a);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.beginPath();
+        ctx.moveTo(cx,cy);
+        ctx.lineTo(cx + R*Math.cos(a), cy + R*Math.sin(a));
+        ctx.stroke();
+
+        const isSel = (currentEra !== "전체" && labels[i] === currentEra);
+        ctx.fillStyle = isSel ? "rgba(125,255,207,0.95)" : "rgba(255,255,255,0.72)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(labels[i], x, y);
       }
+
+      // polygon
+      ctx.beginPath();
+      for(let i=0;i<N;i++){
+        const a = (-Math.PI/2) + (i*2*Math.PI/N);
+        const rr = R*vals[i];
+        const x = cx + rr*Math.cos(a);
+        const y = cy + rr*Math.sin(a);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(125,255,207,0.14)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(125,255,207,0.45)";
+      ctx.lineWidth = 2*dpr;
+      ctx.stroke();
 
       // points
-      for(const p of pts){
-        const glow = 0.25 + e*0.25;
-        ctx.fillStyle = `rgba(255,255,255,${0.55})`;
+      for(let i=0;i<N;i++){
+        const a = (-Math.PI/2) + (i*2*Math.PI/N);
+        const rr = R*vals[i];
+        const x = cx + rr*Math.cos(a);
+        const y = cy + rr*Math.sin(a);
+        ctx.fillStyle = "rgba(246,211,122,0.9)";
         ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fill();
-
-        ctx.fillStyle = `rgba(160,120,255,${glow})`;
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r*2.2,0,Math.PI*2);
+        ctx.arc(x,y, 3.2*dpr, 0, Math.PI*2);
         ctx.fill();
       }
-
-      requestAnimationFrame(draw);
     }
 
-    entropyEl.addEventListener("input", ()=>{ /* live update via draw loop */ });
+    // Focus on loaded content
+    function init(){
+      // era
+      const savedEra = loadJSON(LS.era, "전체");
+      currentEra = savedEra || "전체";
+      document.getElementById("eraLabel").textContent = currentEra;
 
-    document.addEventListener("DOMContentLoaded", ()=>{
-      applySeed();
-      runImageGeneration();
-      draw();
-    });
+      updateMissionUI();
+      renderMistakes();
+      ensureCards();
+      renderStats();
+
+      // default tab
+      nextQuestion();
+      drawCard();
+      drawRadar();
+      toast("작전실 가동 ✨");
+    }
+
+    window.addEventListener("resize", ()=> drawRadar());
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+
+  <script>
+  // [Reference Code Logic] - DO NOT MODIFY
+  const apiKey = ""; // Sandbox routing
+  const TARGET_MODEL = "gemini-2.5-flash-image-preview"; // No image loading indicators
+
+  // AI INSTRUCTION: Populate this array based on the img tags you created.
+  const visualData = [
+      { id: "img_hanji", prompt: "traditional Korean hanji paper texture, subtle fibers, warm parchment tone, high detail, no text" },
+      { id: "img_map", prompt: "antique Korean peninsula map style, ink lines on parchment, archival aesthetic, high detail, no text" },
+      { id: "img_seal", prompt: "red wax seal stamp impression, Joseon era vibe, dramatic lighting, macro, no text" },
+      { id: "img_chronicle", prompt: "cinematic archive room with ancient chronicles and scrolls, moody lighting, dust particles, no text" },
+      { id: "img_celadon", prompt: "Goryeo celadon pottery close-up, museum lighting, shallow depth of field, no text" },
+      { id: "img_modern", prompt: "Korean modern history montage style, monochrome photo texture with subtle red accent, documentary aesthetic, no text" }
+  ];
+
+  async function generateSingleImage(item) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${TARGET_MODEL}:generateContent?key=${apiKey}`;
+      const body = JSON.stringify({ contents: [{ parts: [{ text: item.prompt }] }], generationConfig: { responseModalities: ["IMAGE"] } });
+
+      try {
+          const imgEl = document.getElementById(item.id);
+          // [MODIFIED] Zero-Effect Policy: No actions during loading (No skeleton/pulse)
+
+          const response = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: body });
+          const result = await response.json();
+          const base64 = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+
+          if (base64 && imgEl) {
+              imgEl.src = `data:image/png;base64,${base64}`;
+              // [MODIFIED] Immediate Rendering: Display instantly without fade-in or load events
+          }
+      } catch (e) { console.error(e); }
+  }
+
+  async function runImageGeneration() {
+      if(typeof visualData !== 'undefined' && visualData.length > 0) {
+          await Promise.all(visualData.map(item => generateSingleImage(item)));
+      }
+  }
+
+  function downloadPage() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], {type: 'text/html'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = document.title + '.html';
+      a.click();
+  }
+
+  document.addEventListener('DOMContentLoaded', runImageGeneration);
   </script>
 </body>
 </html>
