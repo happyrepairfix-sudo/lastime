@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="KR">
+<head>
+<title>9급 한국사 Tactical Ops: 빈출 & 사료 분석</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    /* Theme: Tactical Terminal (Retro-Modern Military UI) */
+    :root {
+        --bg-main: #020617; /* Slate 950 */
+        --grid-line: #1e293b; /* Slate 800 */
+        --terminal-green: #10b981; /* Emerald 500 */
+        --alert-red: #ef4444; /* Red 500 */
+        --hud-bg: rgba(16, 185, 129, 0.05);
+    }
+
+    body {
+        background-color: var(--bg-main);
+        background-image: 
+            linear-gradient(var(--grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 40px 40px;
+        font-family: 'Share Tech Mono', 'Noto Sans KR', monospace;
+        color: #cbd5e1;
+    }
+    
+    .font-impact { font-family: 'Black Han Sans', sans-serif; }
+    
+    /* HUD Elements */
+    .hud-panel {
+        background: rgba(2, 6, 23, 0.9);
+        border: 1px solid #1e293b;
+        position: relative;
+        overflow: hidden;
+    }
+    .hud-panel::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 10px; height: 10px;
+        border-top: 2px solid var(--terminal-green);
+        border-left: 2px solid var(--terminal-green);
+    }
+    .hud-panel::after {
+        content: '';
+        position: absolute;
+        bottom: 0; right: 0; width: 10px; height: 10px;
+        border-bottom: 2px solid var(--terminal-green);
+        border-right: 2px solid var(--terminal-green);
+    }
+    .hud-title {
+        background: var(--terminal-green);
+        color: #000;
+        display: inline-block;
+        padding: 2px 8px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+    }
+
+    /* Glitch Effect for Headers */
+    .glitch {
+        position: relative;
+        color: var(--terminal-green);
+    }
+    .glitch::before, .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: var(--bg-main);
+    }
+    .glitch::before {
+        left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0);
+        animation: glitch-anim-2 3s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+        left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0);
+        animation: glitch-anim 2.5s infinite linear alternate-reverse;
+    }
+    @keyframes glitch-anim {
+        0% { clip: rect(10px, 9999px, 30px, 0); }
+        20% { clip: rect(80px, 9999px, 100px, 0); }
+        100% { clip: rect(0, 9999px, 0, 0); }
+    }
+
+    /* Interactive "Decryption" styling */
+    .redacted {
+        background: #334155;
+        color: transparent;
+        cursor: pointer;
+        transition: all 0.3s;
+        padding: 0 4px;
+        border-radius: 2px;
+    }
+    .redacted:hover {
+        background: transparent;
+        color: var(--terminal-green);
+        text-shadow: 0 0 5px var(--terminal-green);
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #334155; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+</style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+<header class="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
+    <div class="flex items-center gap-3">
+        <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+        <h1 class="text-2xl md:text-3xl font-impact tracking-widest text-emerald-500 glitch" data-text="TACTICAL_HISTORY_OPS">TACTICAL_HISTORY_OPS</h1>
+    </div>
+    <div class="flex gap-4 text-xs font-mono text-slate-500">
+        <div>SYS: <span class="text-emerald-400">ONLINE</span></div>
+        <div>TARGET: <span class="text-emerald-400">9급_국가직</span></div>
+        <button onclick="location.reload()" class="hover:text-white cursor-pointer">[ RELOAD UI ]</button>
+        <button onclick="downloadPage()" class="hover:text-white cursor-pointer">[ SAVE LOG ]</button>
+    </div>
+</header>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <div class="lg:col-span-8 space-y-6">
+        
+        <section class="hud-panel p-6">
+            <div class="hud-title">INTEL_01: 5-YEAR FREQUENCY MAP</div>
+            <div class="flex flex-col md:flex-row gap-6">
+                <div class="w-full md:w-1/2 h-64 relative bg-slate-900/50 border border-slate-800 flex items-center justify-center">
+                    <canvas id="frequencyChart"></canvas>
+                    <div class="absolute top-2 right-2 text-[10px] text-slate-500">DATA: 2020-2024</div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">🎯 최우선 타격 지점 (Priority Targets)</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex justify-between items-center">
+                            <span class="text-emerald-300">[전근대] 왕의 업적 (Kings)</span>
+                            <span class="bg-emerald-900 text-emerald-400 px-2 py-0.5 rounded text-xs">출제율 100%</span>
+                        </li>
+                        <p class="text-xs text-slate-400 pl-2">⤷ 고구려(장수왕), 고려(광종/성종/공민왕), 조선(태종/세종/영조/정조)</p>
+                        
+                        <li class="flex justify-between items-center">
+                            <span class="text-emerald-300">[근현대] 1910~30s 무장투쟁</span>
+                            <span class="bg-emerald-900 text-emerald-400 px-2 py-0.5 rounded text-xs">매년 1문제</span>
+                        </li>
+                        <p class="text-xs text-slate-400 pl-2">⤷ 봉오동/청산리 -> 자유시 참변 -> 3부 성립 -> 한중연합작전</p>
+
+                        <li class="flex justify-between items-center">
+                            <span class="text-emerald-300">[통합형] 유네스코 세계유산</span>
+                            <span class="bg-red-900/50 text-red-400 px-2 py-0.5 rounded text-xs">KILLER</span>
+                        </li>
+                        <p class="text-xs text-slate-400 pl-2">⤷ 기록유산 vs 문화유산 구분, 서원/산사 관련 디테일</p>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="hud-panel p-6">
+            <div class="hud-title">INTEL_02: SOURCE_DECRYPTION_PROTOCOL</div>
+            <p class="text-sm text-slate-400 mb-6">
+                사료는 읽는 것이 아니다. <strong class="text-white">스캔(Scan)</strong>하여 <strong class="text-emerald-400">트리거(Trigger)</strong>를 찾아내는 과정이다. 마우스를 올려 숨겨진 정답을 확인하라.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-900 p-4 border-l-4 border-emerald-500 hover:bg-slate-800 transition-colors group">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-xs font-mono text-slate-500">CASE #1049</span>
+                        <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic mb-3">
+                        "우리나라의 봄은 3월에 시작해서 5월에 끝난다... 그러나 <span class="text-white font-bold decoration-wavy underline decoration-red-500">을미년</span> 8월 20일의 변... 원통하고 분해서... <span class="text-white font-bold decoration-wavy underline decoration-red-500">국모의 원수</span>를 생각하면..."
+                    </p>
+                    <div class="border-t border-slate-700 pt-3">
+                        <p class="text-xs text-slate-400">▼ DECRYPTION RESULT (HOVER)</p>
+                        <p class="text-lg font-bold mt-1 text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            > 을미의병 (1895) <span class="text-sm font-normal text-white"> (유인석, 이소응 / 단발령, 명성황후 시해)</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 p-4 border-l-4 border-emerald-500 hover:bg-slate-800 transition-colors group">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-xs font-mono text-slate-500">CASE #2088</span>
+                        <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
+                    </div>
+                    <p class="text-sm text-slate-300 italic mb-3">
+                        "옛것을 본받아 새로운 것을 창조한다(<span class="text-white font-bold decoration-wavy underline decoration-red-500">법고창신</span>)... 박지원은 문장이 우아하지 못하고... <span class="text-white font-bold decoration-wavy underline decoration-red-500">문체반정</span>을 통해..."
+                    </p>
+                    <div class="border-t border-slate-700 pt-3">
+                        <p class="text-xs text-slate-400">▼ DECRYPTION RESULT (HOVER)</p>
+                        <p class="text-lg font-bold mt-1 text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            > 정조 (Joseon) <span class="text-sm font-normal text-white"> (문체반정, 규장각, 초계문신제)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="lg:col-span-4 space-y-6">
+        
+        <div class="hud-panel p-1">
+             <div class="relative h-48 w-full bg-black overflow-hidden group">
+                <img id="img-war-room" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" alt="Tactical Map">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-2 left-2">
+                    <h4 class="text-white font-bold text-sm">MISSION: PATTERN_RECOGNITION</h4>
+                    <p class="text-xs text-emerald-400">Analyzing historical causality...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hud-panel p-6 bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="hud-title mb-4">SIMULATION: O/X DRILL</div>
+            <div class="space-y-4">
+                
+                <div class="drill-item relative">
+                    <p class="text-sm text-slate-300 mb-2">Q1. 붕당 정치의 폐단을 막기 위해 <span class="text-white font-bold">탕평비</span>를 건립한 왕은 영조이다.</p>
+                    <div class="flex gap-2">
+                        <button class="flex-1 py-1 border border-slate-600 hover:bg-emerald-600 hover:text-white transition-colors text-xs rounded">O (True)</button>
+                        <button class="flex-1 py-1 border border-slate-600 hover:bg-red-600 hover:text-white transition-colors text-xs rounded">X (False)</button>
+                    </div>
+                    <div class="mt-2 text-xs text-emerald-400 hidden result-msg">✅ 정답! 성균관 탕평비는 영조의 상징.</div>
+                </div>
+
+                <div class="h-px bg-slate-800 w-full"></div>
+
+                <div class="drill-item relative">
+                    <p class="text-sm text-slate-300 mb-2">Q2. <span class="text-white font-bold">임술농민봉기</span>를 계기로 삼정이정청이 설치되었다.</p>
+                    <div class="flex gap-2">
+                        <button class="flex-1 py-1 border border-slate-600 hover:bg-emerald-600 hover:text-white transition-colors text-xs rounded">O (True)</button>
+                        <button class="flex-1 py-1 border border-slate-600 hover:bg-red-600 hover:text-white transition-colors text-xs rounded">X (False)</button>
+                    </div>
+                    <div class="mt-2 text-xs text-emerald-400 hidden result-msg">✅ 정답! 철종 때 박규수의 건의로 설치됨.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hud-panel p-4 text-center">
+            <div class="text-xs text-slate-500 mb-1">SYSTEM STATUS</div>
+            <div class="text-2xl font-mono font-bold text-emerald-500 animate-pulse">READY_TO_ENGAGE</div>
+        </div>
+
+    </div>
+</div>
+
+<footer class="mt-8 border-t border-slate-800 pt-4 text-center text-xs text-slate-600 font-mono">
+    AILEY & BAILEY TACTICAL OPS v5.0 | SECURE CONNECTION
+</footer>
+
+<script>
+// Logic: O/X Button Interaction
+document.querySelectorAll('.drill-item button').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const parent = this.closest('.drill-item');
+        const msg = parent.querySelector('.result-msg');
+        
+        // Simple logic simulation: In this drill, both statements are TRUE (O)
+        // If user clicks O (First button), show correct green. If X, show red warning.
+        const isTrueBtn = this.textContent.includes('O');
+        
+        if(isTrueBtn) {
+            this.style.backgroundColor = '#10b981'; // Green
+            this.style.color = 'white';
+            msg.classList.remove('hidden');
+            msg.textContent = msg.textContent.replace('❌', '✅').replace('오답', '정답');
+            msg.className = "mt-2 text-xs text-emerald-400 result-msg";
+        } else {
+            this.style.backgroundColor = '#ef4444'; // Red
+            this.style.color = 'white';
+            msg.classList.remove('hidden');
+            msg.textContent = "❌ 오답입니다. 다시 생각해보세요.";
+            msg.className = "mt-2 text-xs text-red-400 result-msg";
+        }
+    });
+});
+
+// Chart Logic: 5-Year Frequency Radar
+const canvas = document.getElementById('frequencyChart');
+if (canvas) {
+    const ctx = canvas.getContext('2d');
+    
+    // Resize
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+    
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    const maxRadius = Math.min(centerX, centerY) - 20;
+
+    // Data: [Politics, Economy, Society, Culture, Modern]
+    const labels = ['정치사(Pre)', '경제사', '사회', '문화사', '근현대사'];
+    const dataPoints = [0.9, 0.4, 0.3, 0.5, 0.8]; // Normalized 0-1
+
+    // Draw Grid (Radar webs)
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 1;
+    for (let i = 1; i <= 4; i++) {
+        ctx.beginPath();
+        for (let j = 0; j < 5; j++) {
+            const angle = (Math.PI * 2 * j) / 5 - Math.PI / 2;
+            const r = (maxRadius / 4) * i;
+            const x = centerX + Math.cos(angle) * r;
+            const y = centerY + Math.sin(angle) * r;
+            if (j === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+    }
+
+    // Draw Data Shape
+    ctx.beginPath();
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = 2;
+    
+    dataPoints.forEach((val, i) => {
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const r = maxRadius * val;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw Labels
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    labels.forEach((label, i) => {
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const r = maxRadius + 15;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+        ctx.fillText(label, x, y + 4);
+    });
+}
+
+// AI Image Generation
+const apiKey = ""; 
+const TARGET_MODEL = "gemini-2.5-flash-image-preview";
+
+const visualData = [
+    { id: "img-war-room", prompt: "sci-fi tactical war room map interface hologram green and black digital screen focusing on korean peninsula history strategy game style" }
+];
+
+async function generateSingleImage(item) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${TARGET_MODEL}:generateContent?key=${apiKey}`;
+    const body = JSON.stringify({ contents: [{ parts: [{ text: item.prompt }] }], generationConfig: { responseModalities: ["IMAGE"] } });
+    try {
+        const imgEl = document.getElementById(item.id);
+        const response = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: body });
+        const result = await response.json();
+        const base64 = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+        if (base64 && imgEl) imgEl.src = `data:image/png;base64,${base64}`;
+    } catch (e) { console.error(e); }
+}
+
+document.addEventListener('DOMContentLoaded', generateSingleImage(visualData[0]));
+</script>
+</body>
+</html>
