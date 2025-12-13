@@ -1,369 +1,504 @@
 <!DOCTYPE html>
 <html lang="KR">
 <head>
-<title>9급 한국사 Tactical Ops: 빈출 & 사료 분석</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
-<style>
-    /* Theme: Tactical Terminal (Retro-Modern Military UI) */
-    :root {
-        --bg-main: #020617; /* Slate 950 */
-        --grid-line: #1e293b; /* Slate 800 */
-        --terminal-green: #10b981; /* Emerald 500 */
-        --alert-red: #ef4444; /* Red 500 */
-        --hud-bg: rgba(16, 185, 129, 0.05);
-    }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CCC_BootDeck</title>
 
-    body {
-        background-color: var(--bg-main);
-        background-image: 
-            linear-gradient(var(--grid-line) 1px, transparent 1px),
-            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-        background-size: 40px 40px;
-        font-family: 'Share Tech Mono', 'Noto Sans KR', monospace;
-        color: #cbd5e1;
-    }
-    
-    .font-impact { font-family: 'Black Han Sans', sans-serif; }
-    
-    /* HUD Elements */
-    .hud-panel {
-        background: rgba(2, 6, 23, 0.9);
-        border: 1px solid #1e293b;
-        position: relative;
-        overflow: hidden;
-    }
-    .hud-panel::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 10px; height: 10px;
-        border-top: 2px solid var(--terminal-green);
-        border-left: 2px solid var(--terminal-green);
-    }
-    .hud-panel::after {
-        content: '';
-        position: absolute;
-        bottom: 0; right: 0; width: 10px; height: 10px;
-        border-bottom: 2px solid var(--terminal-green);
-        border-right: 2px solid var(--terminal-green);
-    }
-    .hud-title {
-        background: var(--terminal-green);
-        color: #000;
-        display: inline-block;
-        padding: 2px 8px;
-        font-weight: bold;
-        font-size: 0.8rem;
-        letter-spacing: 2px;
-        margin-bottom: 1rem;
-    }
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=SUIT:wght@300;500;700&display=swap" rel="stylesheet">
 
-    /* Glitch Effect for Headers */
-    .glitch {
-        position: relative;
-        color: var(--terminal-green);
+  <style>
+    :root{
+      --ink:#0b0b14;
+      --glass:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.16);
+      --glow:rgba(145,255,224,.22);
     }
-    .glitch::before, .glitch::after {
-        content: attr(data-text);
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: var(--bg-main);
+    html,body{height:100%;}
+    body{
+      font-family: "SUIT", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(90,255,208,.12), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(160,120,255,.16), transparent 55%),
+        radial-gradient(1000px 800px at 60% 95%, rgba(255,120,180,.10), transparent 60%),
+        linear-gradient(180deg, #070711, #03030a 70%, #050513);
+      color: rgba(255,255,255,.92);
+      overflow-x:hidden;
     }
-    .glitch::before {
-        left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0);
-        animation: glitch-anim-2 3s infinite linear alternate-reverse;
+    .grain{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode:overlay;
+      opacity:.16;
     }
-    .glitch::after {
-        left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0);
-        animation: glitch-anim 2.5s infinite linear alternate-reverse;
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid var(--stroke);
+      box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
     }
-    @keyframes glitch-anim {
-        0% { clip: rect(10px, 9999px, 30px, 0); }
-        20% { clip: rect(80px, 9999px, 100px, 0); }
-        100% { clip: rect(0, 9999px, 0, 0); }
+    .mono{font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;}
+    .titleGlow{
+      text-shadow: 0 0 18px rgba(120,255,220,.20), 0 0 48px rgba(160,120,255,.14);
     }
-
-    /* Interactive "Decryption" styling */
-    .redacted {
-        background: #334155;
-        color: transparent;
-        cursor: pointer;
-        transition: all 0.3s;
-        padding: 0 4px;
-        border-radius: 2px;
+    .neonLine{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(145,255,224,.55), rgba(160,120,255,.45), transparent);
+      opacity:.75;
     }
-    .redacted:hover {
-        background: transparent;
-        color: var(--terminal-green);
-        text-shadow: 0 0 5px var(--terminal-green);
+    .chip{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      transition: transform .12s ease, background .12s ease;
     }
-    
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-thumb { background: #334155; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-</style>
+    .chip:hover{transform: translateY(-1px); background: rgba(255,255,255,.08);}
+    .imgbox{
+      position:relative;
+      overflow:hidden;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+    }
+    .imgbox img{display:block; width:100%; height:100%; object-fit:cover;}
+    .imgTag{
+      position:absolute; left:10px; bottom:10px;
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:999px;
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.85);
+    }
+    .kbd{
+      font-family:"JetBrains Mono";
+      font-size:12px;
+      padding:2px 8px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.88);
+    }
+    .scrollbar::-webkit-scrollbar{height:10px;width:10px}
+    .scrollbar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:999px}
+    .scrollbar::-webkit-scrollbar-track{background:transparent}
+    .btn{
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.22);
+      transition: transform .12s ease, background .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10);}
+    .btnPrimary{
+      border:1px solid rgba(145,255,224,.38);
+      background: linear-gradient(90deg, rgba(145,255,224,.18), rgba(160,120,255,.16));
+      box-shadow: 0 0 0 2px rgba(145,255,224,.08) inset;
+    }
+  </style>
 </head>
-<body class="min-h-screen p-4 md:p-8">
 
-<header class="flex justify-between items-center mb-8 border-b border-slate-800 pb-4">
-    <div class="flex items-center gap-3">
-        <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
-        <h1 class="text-2xl md:text-3xl font-impact tracking-widest text-emerald-500 glitch" data-text="TACTICAL_HISTORY_OPS">TACTICAL_HISTORY_OPS</h1>
+<body class="min-h-screen">
+  <div class="grain"></div>
+
+  <!-- Floating Control Panel (MANDATORY: reload + download) -->
+  <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(1100px,92vw)]">
+    <div class="card px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl grid place-items-center" style="background:rgba(145,255,224,.12); border:1px solid rgba(145,255,224,.25); box-shadow:0 0 0 2px rgba(145,255,224,.06) inset;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div>
+          <div class="mono text-[12px] opacity-80">Design Singularity</div>
+          <div class="font-bold tracking-tight">CCC Boot Deck</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button class="btn px-3 py-2 rounded-xl text-sm" onclick="location.reload()">
+          <i class="fa-solid fa-rotate-right mr-2"></i>Reload
+        </button>
+
+        <button class="btn btnPrimary px-3 py-2 rounded-xl text-sm" onclick="downloadPage()">
+          <i class="fa-solid fa-floppy-disk mr-2"></i>Save HTML
+        </button>
+
+        <button class="btn px-3 py-2 rounded-xl text-sm" onclick="runImageGeneration()">
+          <i class="fa-regular fa-image mr-2"></i>Regenerate Images
+        </button>
+      </div>
     </div>
-    <div class="flex gap-4 text-xs font-mono text-slate-500">
-        <div>SYS: <span class="text-emerald-400">ONLINE</span></div>
-        <div>TARGET: <span class="text-emerald-400">9급_국가직</span></div>
-        <button onclick="location.reload()" class="hover:text-white cursor-pointer">[ RELOAD UI ]</button>
-        <button onclick="downloadPage()" class="hover:text-white cursor-pointer">[ SAVE LOG ]</button>
-    </div>
-</header>
+  </div>
 
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- Background Visual Layer -->
+  <div class="fixed inset-0 -z-10 opacity-[0.22]">
+    <div class="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full blur-3xl" style="background:rgba(145,255,224,.16)"></div>
+    <div class="absolute top-24 -right-32 w-[520px] h-[520px] rounded-full blur-3xl" style="background:rgba(160,120,255,.16)"></div>
+    <div class="absolute -bottom-40 left-1/3 w-[640px] h-[640px] rounded-full blur-3xl" style="background:rgba(255,120,180,.12)"></div>
+  </div>
 
-    <div class="lg:col-span-8 space-y-6">
-        
-        <section class="hud-panel p-6">
-            <div class="hud-title">INTEL_01: 5-YEAR FREQUENCY MAP</div>
-            <div class="flex flex-col md:flex-row gap-6">
-                <div class="w-full md:w-1/2 h-64 relative bg-slate-900/50 border border-slate-800 flex items-center justify-center">
-                    <canvas id="frequencyChart"></canvas>
-                    <div class="absolute top-2 right-2 text-[10px] text-slate-500">DATA: 2020-2024</div>
-                </div>
-                <div class="w-full md:w-1/2 space-y-4">
-                    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">🎯 최우선 타격 지점 (Priority Targets)</h3>
-                    <ul class="space-y-3 text-sm">
-                        <li class="flex justify-between items-center">
-                            <span class="text-emerald-300">[전근대] 왕의 업적 (Kings)</span>
-                            <span class="bg-emerald-900 text-emerald-400 px-2 py-0.5 rounded text-xs">출제율 100%</span>
-                        </li>
-                        <p class="text-xs text-slate-400 pl-2">⤷ 고구려(장수왕), 고려(광종/성종/공민왕), 조선(태종/세종/영조/정조)</p>
-                        
-                        <li class="flex justify-between items-center">
-                            <span class="text-emerald-300">[근현대] 1910~30s 무장투쟁</span>
-                            <span class="bg-emerald-900 text-emerald-400 px-2 py-0.5 rounded text-xs">매년 1문제</span>
-                        </li>
-                        <p class="text-xs text-slate-400 pl-2">⤷ 봉오동/청산리 -> 자유시 참변 -> 3부 성립 -> 한중연합작전</p>
-
-                        <li class="flex justify-between items-center">
-                            <span class="text-emerald-300">[통합형] 유네스코 세계유산</span>
-                            <span class="bg-red-900/50 text-red-400 px-2 py-0.5 rounded text-xs">KILLER</span>
-                        </li>
-                        <p class="text-xs text-slate-400 pl-2">⤷ 기록유산 vs 문화유산 구분, 서원/산사 관련 디테일</p>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="hud-panel p-6">
-            <div class="hud-title">INTEL_02: SOURCE_DECRYPTION_PROTOCOL</div>
-            <p class="text-sm text-slate-400 mb-6">
-                사료는 읽는 것이 아니다. <strong class="text-white">스캔(Scan)</strong>하여 <strong class="text-emerald-400">트리거(Trigger)</strong>를 찾아내는 과정이다. 마우스를 올려 숨겨진 정답을 확인하라.
+  <main class="pt-28 pb-10 w-[min(1100px,92vw)] mx-auto">
+    <!-- Kinetic headline row -->
+    <section class="grid grid-cols-12 gap-4">
+      <div class="col-span-12 card p-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <div class="mono text-xs opacity-75">.ccc is live • one-shot trigger</div>
+            <h1 id="headline" class="text-4xl md:text-5xl font-extrabold tracking-tight titleGlow">
+              너의 무드를 UI로 번역하는 실험실 ✨
+            </h1>
+            <div class="mt-3 neonLine"></div>
+            <p class="mt-3 opacity-85 leading-relaxed">
+              여기서는 “내용”보다 <span class="font-semibold">분위기→형태</span>가 먼저야.
+              지금 기분(혹은 프로젝트 톤)을 찍으면, 그 톤에 맞는 화면 구조로 바로 변환해줄게 😊
             </p>
+          </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-slate-900 p-4 border-l-4 border-emerald-500 hover:bg-slate-800 transition-colors group">
-                    <div class="flex justify-between mb-2">
-                        <span class="text-xs font-mono text-slate-500">CASE #1049</span>
-                        <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
-                    </div>
-                    <p class="text-sm text-slate-300 italic mb-3">
-                        "우리나라의 봄은 3월에 시작해서 5월에 끝난다... 그러나 <span class="text-white font-bold decoration-wavy underline decoration-red-500">을미년</span> 8월 20일의 변... 원통하고 분해서... <span class="text-white font-bold decoration-wavy underline decoration-red-500">국모의 원수</span>를 생각하면..."
-                    </p>
-                    <div class="border-t border-slate-700 pt-3">
-                        <p class="text-xs text-slate-400">▼ DECRYPTION RESULT (HOVER)</p>
-                        <p class="text-lg font-bold mt-1 text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            > 을미의병 (1895) <span class="text-sm font-normal text-white"> (유인석, 이소응 / 단발령, 명성황후 시해)</span>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="bg-slate-900 p-4 border-l-4 border-emerald-500 hover:bg-slate-800 transition-colors group">
-                    <div class="flex justify-between mb-2">
-                        <span class="text-xs font-mono text-slate-500">CASE #2088</span>
-                        <i class="fa-solid fa-magnifying-glass text-emerald-500"></i>
-                    </div>
-                    <p class="text-sm text-slate-300 italic mb-3">
-                        "옛것을 본받아 새로운 것을 창조한다(<span class="text-white font-bold decoration-wavy underline decoration-red-500">법고창신</span>)... 박지원은 문장이 우아하지 못하고... <span class="text-white font-bold decoration-wavy underline decoration-red-500">문체반정</span>을 통해..."
-                    </p>
-                    <div class="border-t border-slate-700 pt-3">
-                        <p class="text-xs text-slate-400">▼ DECRYPTION RESULT (HOVER)</p>
-                        <p class="text-lg font-bold mt-1 text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            > 정조 (Joseon) <span class="text-sm font-normal text-white"> (문체반정, 규장각, 초계문신제)</span>
-                        </p>
-                    </div>
-                </div>
+          <div class="w-full md:w-[380px]">
+            <label class="mono text-xs opacity-75">Seed / Narrative</label>
+            <textarea id="seed" class="mt-2 w-full h-24 rounded-2xl bg-black/20 border border-white/15 p-3 outline-none focus:ring-2 focus:ring-emerald-300/25"
+              placeholder="예: 사이버펑크 공부방 / 고요한 새벽 루틴 / 발표 전 긴장감…"></textarea>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('사이버펑크 공부방')">사이버</button>
+              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('고요한 새벽 루틴')">고요</button>
+              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="setPreset('발표 전 긴장감')">긴장</button>
+              <button class="chip px-3 py-1.5 rounded-full text-sm" onclick="applySeed()">Apply</button>
             </div>
-        </section>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    </div>
+    <!-- Bento grid -->
+    <section class="grid grid-cols-12 gap-4 mt-4">
+      <!-- Left: Command + mood dials -->
+      <div class="col-span-12 md:col-span-4 card p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg">Control Surface</h2>
+          <span class="mono text-xs opacity-70">v0.1</span>
+        </div>
+        <p class="mt-2 opacity-85 leading-relaxed">
+          지금은 <span class="font-semibold">부팅 덱</span>이야. 다음에 너가 <span class="kbd">.ccc 주제</span>로 던지면,
+          이 틀을 깨고 완전히 다른 비주얼 메타포로 다시 만들어줄게 😈
+        </p>
 
-    <div class="lg:col-span-4 space-y-6">
-        
-        <div class="hud-panel p-1">
-             <div class="relative h-48 w-full bg-black overflow-hidden group">
-                <img id="img-war-room" class="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" alt="Tactical Map">
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                <div class="absolute bottom-2 left-2">
-                    <h4 class="text-white font-bold text-sm">MISSION: PATTERN_RECOGNITION</h4>
-                    <p class="text-xs text-emerald-400">Analyzing historical causality...</p>
-                </div>
-            </div>
+        <div class="mt-4 p-4 rounded-2xl border border-white/15 bg-black/20">
+          <div class="mono text-xs opacity-75">Key rule</div>
+          <div class="mt-2 text-sm leading-relaxed opacity-90">
+            다음 턴에도 프리스타일을 유지하려면 입력에 반드시 <span class="kbd">.ccc</span>가 들어가야 해.
+          </div>
         </div>
 
-        <div class="hud-panel p-6 bg-gradient-to-br from-slate-900 to-slate-950">
-            <div class="hud-title mb-4">SIMULATION: O/X DRILL</div>
-            <div class="space-y-4">
-                
-                <div class="drill-item relative">
-                    <p class="text-sm text-slate-300 mb-2">Q1. 붕당 정치의 폐단을 막기 위해 <span class="text-white font-bold">탕평비</span>를 건립한 왕은 영조이다.</p>
-                    <div class="flex gap-2">
-                        <button class="flex-1 py-1 border border-slate-600 hover:bg-emerald-600 hover:text-white transition-colors text-xs rounded">O (True)</button>
-                        <button class="flex-1 py-1 border border-slate-600 hover:bg-red-600 hover:text-white transition-colors text-xs rounded">X (False)</button>
-                    </div>
-                    <div class="mt-2 text-xs text-emerald-400 hidden result-msg">✅ 정답! 성균관 탕평비는 영조의 상징.</div>
-                </div>
+        <div class="mt-4">
+          <div class="flex items-center justify-between">
+            <div class="mono text-xs opacity-75">Entropy (visual speed)</div>
+            <div class="mono text-xs opacity-70" id="entropyVal">0.55</div>
+          </div>
+          <input id="entropy" type="range" min="0" max="1" step="0.01" value="0.55"
+            class="w-full mt-2 accent-emerald-300" />
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="chip px-3 py-1.5 rounded-full text-sm">Kinetic Type</span>
+            <span class="chip px-3 py-1.5 rounded-full text-sm">Bento Layout</span>
+            <span class="chip px-3 py-1.5 rounded-full text-sm">Canvas Viz</span>
+          </div>
+        </div>
 
-                <div class="h-px bg-slate-800 w-full"></div>
+        <div class="mt-5 p-4 rounded-2xl border border-white/15 bg-black/20">
+          <div class="mono text-xs opacity-75">Next command examples</div>
+          <div class="mt-2 text-sm leading-relaxed opacity-90">
+            <div>• <span class="kbd">.ccc</span> 사이버펑크 공부방</div>
+            <div>• <span class="kbd">.ccc</span> 미니멀 루틴 대시보드</div>
+            <div>• <span class="kbd">.ccc</span> 시험 D-7 불안→집중 전환 UI</div>
+          </div>
+        </div>
+      </div>
 
-                <div class="drill-item relative">
-                    <p class="text-sm text-slate-300 mb-2">Q2. <span class="text-white font-bold">임술농민봉기</span>를 계기로 삼정이정청이 설치되었다.</p>
-                    <div class="flex gap-2">
-                        <button class="flex-1 py-1 border border-slate-600 hover:bg-emerald-600 hover:text-white transition-colors text-xs rounded">O (True)</button>
-                        <button class="flex-1 py-1 border border-slate-600 hover:bg-red-600 hover:text-white transition-colors text-xs rounded">X (False)</button>
-                    </div>
-                    <div class="mt-2 text-xs text-emerald-400 hidden result-msg">✅ 정답! 철종 때 박규수의 건의로 설치됨.</div>
-                </div>
+      <!-- Center: Visualization -->
+      <div class="col-span-12 md:col-span-5 card p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg">Pulse Map</h2>
+          <span class="mono text-xs opacity-70">native canvas</span>
+        </div>
+        <p class="mt-2 opacity-85 leading-relaxed">
+          이 캔버스는 <span class="font-semibold">한 가지 데이터 포인트(Entropy)</span>를 시각화해.
+          값이 올라가면 입자들이 더 불안정해지고, 내려가면 더 정돈돼 😊
+        </p>
+        <div class="mt-4 imgbox" style="height:320px;">
+          <canvas id="viz" width="900" height="520" style="width:100%;height:100%;"></canvas>
+          <div class="imgTag mono">Visualization • no external libs</div>
+        </div>
 
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl border border-white/15 bg-black/20">
+            <div class="mono text-xs opacity-75">Signal</div>
+            <div class="mt-2 text-sm opacity-90 leading-relaxed">
+              마우스를 움직이면 연결선이 따라와. “몰입”을 시각적으로 느끼게 만드는 장치야.
             </div>
+          </div>
+          <div class="p-4 rounded-2xl border border-white/15 bg-black/20">
+            <div class="mono text-xs opacity-75">Design hint</div>
+            <div class="mt-2 text-sm opacity-90 leading-relaxed">
+              다음 턴에서 “감정/서사”를 주면, 이 시각화도 그 서사에 맞게 바꿀 수 있어.
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="hud-panel p-4 text-center">
-            <div class="text-xs text-slate-500 mb-1">SYSTEM STATUS</div>
-            <div class="text-2xl font-mono font-bold text-emerald-500 animate-pulse">READY_TO_ENGAGE</div>
+      <!-- Right: Image bento gallery -->
+      <div class="col-span-12 md:col-span-3 card p-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-lg">Visual Tiles</h2>
+          <span class="mono text-xs opacity-70">AI slots</span>
         </div>
+        <p class="mt-2 opacity-85 leading-relaxed">
+          아래는 “빈 이미지 슬롯”들이야. API 키가 연결되면 자동으로 채워져.
+        </p>
 
-    </div>
-</div>
+        <div class="mt-4 grid grid-cols-1 gap-3">
+          <div class="imgbox" style="height:120px;">
+            <img id="img_bg1" alt="bg1" />
+            <div class="imgTag mono">bg texture</div>
+          </div>
+          <div class="imgbox" style="height:120px;">
+            <img id="img_bg2" alt="bg2" />
+            <div class="imgTag mono">glow layer</div>
+          </div>
+          <div class="imgbox" style="height:120px;">
+            <img id="img_key" alt="key" />
+            <div class="imgTag mono">key visual</div>
+          </div>
+          <div class="imgbox" style="height:120px;">
+            <img id="img_icon" alt="icon" />
+            <div class="imgTag mono">icon stamp</div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer class="mt-8 border-t border-slate-800 pt-4 text-center text-xs text-slate-600 font-mono">
-    AILEY & BAILEY TACTICAL OPS v5.0 | SECURE CONNECTION
-</footer>
+    <!-- Horizontal scroll strip -->
+    <section class="mt-4 card p-5">
+      <div class="flex items-center justify-between">
+        <h2 class="font-bold text-lg">Non-linear Strip</h2>
+        <span class="mono text-xs opacity-70">horizontal scroll</span>
+      </div>
+      <p class="mt-2 opacity-85 leading-relaxed">
+        세로로만 쌓지 말고, 정보의 흐름을 “가로”로도 열어두면 몰입이 달라져 😮
+      </p>
 
-<script>
-// Logic: O/X Button Interaction
-document.querySelectorAll('.drill-item button').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const parent = this.closest('.drill-item');
-        const msg = parent.querySelector('.result-msg');
-        
-        // Simple logic simulation: In this drill, both statements are TRUE (O)
-        // If user clicks O (First button), show correct green. If X, show red warning.
-        const isTrueBtn = this.textContent.includes('O');
-        
-        if(isTrueBtn) {
-            this.style.backgroundColor = '#10b981'; // Green
-            this.style.color = 'white';
-            msg.classList.remove('hidden');
-            msg.textContent = msg.textContent.replace('❌', '✅').replace('오답', '정답');
-            msg.className = "mt-2 text-xs text-emerald-400 result-msg";
-        } else {
-            this.style.backgroundColor = '#ef4444'; // Red
-            this.style.color = 'white';
-            msg.classList.remove('hidden');
-            msg.textContent = "❌ 오답입니다. 다시 생각해보세요.";
-            msg.className = "mt-2 text-xs text-red-400 result-msg";
-        }
-    });
-});
+      <div class="mt-4 overflow-x-auto scrollbar">
+        <div class="min-w-[960px] grid grid-cols-12 gap-3">
+          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
+            <div class="mono text-xs opacity-75">Frame A</div>
+            <div class="mt-2 text-sm opacity-90 leading-relaxed">
+              여기는 “서사 요약” 카드. 다음 턴에서 네가 준 문장 1개를 강하게 타이포로 박아.
+            </div>
+          </div>
+          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
+            <div class="mono text-xs opacity-75">Frame B</div>
+            <div class="mt-2 text-sm opacity-90 leading-relaxed">
+              여기는 “행동 트리거” 카드. 루틴/공부/업무라면 버튼 설계가 핵심이야.
+            </div>
+          </div>
+          <div class="col-span-4 p-4 rounded-2xl border border-white/15 bg-black/20">
+            <div class="mono text-xs opacity-75">Frame C</div>
+            <div class="mt-2 text-sm opacity-90 leading-relaxed">
+              여기는 “데이터 뷰” 카드. 체크리스트, 진행률, 타이머 같은 걸 자연스럽게 붙여.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-// Chart Logic: 5-Year Frequency Radar
-const canvas = document.getElementById('frequencyChart');
-if (canvas) {
-    const ctx = canvas.getContext('2d');
-    
-    // Resize
-    canvas.width = canvas.offsetWidth;
-    canvas.height = canvas.offsetHeight;
-    
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
-    const maxRadius = Math.min(centerX, centerY) - 20;
+  <script>
+    // ===== Reference Code Logic (kept compatible with the provided template) =====
+    const apiKey = ""; // Sandbox routing
+    const TARGET_MODEL = "gemini-2.5-flash-image-preview"; // No image loading indicators
 
-    // Data: [Politics, Economy, Society, Culture, Modern]
-    const labels = ['정치사(Pre)', '경제사', '사회', '문화사', '근현대사'];
-    const dataPoints = [0.9, 0.4, 0.3, 0.5, 0.8]; // Normalized 0-1
+    const visualData = [
+      { id: "img_bg1", prompt: "abstract dark grain texture, subtle emerald glow, cinematic, high detail, no text" },
+      { id: "img_bg2", prompt: "soft neon aurora gradient texture, violet and teal, bokeh, high detail, no text" },
+      { id: "img_key", prompt: "futuristic bento UI key visual, holographic shapes, clean, high contrast, no text" },
+      { id: "img_icon", prompt: "minimal emblem icon, neon ink stamp style, cyber aesthetic, centered, no text" }
+    ];
 
-    // Draw Grid (Radar webs)
-    ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 1;
-    for (let i = 1; i <= 4; i++) {
-        ctx.beginPath();
-        for (let j = 0; j < 5; j++) {
-            const angle = (Math.PI * 2 * j) / 5 - Math.PI / 2;
-            const r = (maxRadius / 4) * i;
-            const x = centerX + Math.cos(angle) * r;
-            const y = centerY + Math.sin(angle) * r;
-            if (j === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-        }
-        ctx.closePath();
-        ctx.stroke();
+    function setPreset(text){
+      document.getElementById("seed").value = text;
+      applySeed();
     }
 
-    // Draw Data Shape
-    ctx.beginPath();
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    
-    dataPoints.forEach((val, i) => {
-        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const r = maxRadius * val;
-        const x = centerX + Math.cos(angle) * r;
-        const y = centerY + Math.sin(angle) * r;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-    });
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
+    function applySeed(){
+      const seed = (document.getElementById("seed").value || "").trim();
+      const h = document.getElementById("headline");
+      if(!seed){
+        h.textContent = "너의 무드를 UI로 번역하는 실험실 ✨";
+        return;
+      }
+      h.textContent = seed + " — CCC 변환 덱 ✨";
 
-    // Draw Labels
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '10px monospace';
-    ctx.textAlign = 'center';
-    labels.forEach((label, i) => {
-        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
-        const r = maxRadius + 15;
-        const x = centerX + Math.cos(angle) * r;
-        const y = centerY + Math.sin(angle) * r;
-        ctx.fillText(label, x, y + 4);
-    });
-}
+      // Update prompts lightly based on seed (no external calls unless API key exists)
+      const s = seed.replace(/\s+/g, " ").slice(0, 120);
+      visualData[0].prompt = `abstract dark texture inspired by: ${s}, subtle glow, cinematic, no text`;
+      visualData[1].prompt = `atmospheric gradient layer inspired by: ${s}, teal violet palette, bokeh, no text`;
+      visualData[2].prompt = `hero key visual UI scene inspired by: ${s}, futuristic, clean, bento layout vibe, no text`;
+      visualData[3].prompt = `icon stamp inspired by: ${s}, minimal emblem, neon ink, no text`;
+    }
 
-// AI Image Generation
-const apiKey = ""; 
-const TARGET_MODEL = "gemini-2.5-flash-image-preview";
+    async function generateSingleImage(item) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${TARGET_MODEL}:generateContent?key=${apiKey}`;
+      const body = JSON.stringify({
+        contents: [{ parts: [{ text: item.prompt }] }],
+        generationConfig: { responseModalities: ["IMAGE"] }
+      });
 
-const visualData = [
-    { id: "img-war-room", prompt: "sci-fi tactical war room map interface hologram green and black digital screen focusing on korean peninsula history strategy game style" }
-];
-
-async function generateSingleImage(item) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${TARGET_MODEL}:generateContent?key=${apiKey}`;
-    const body = JSON.stringify({ contents: [{ parts: [{ text: item.prompt }] }], generationConfig: { responseModalities: ["IMAGE"] } });
-    try {
+      try {
         const imgEl = document.getElementById(item.id);
-        const response = await fetch(url, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: body });
+
+        // Zero-Effect Policy: no skeleton/blur/fade while loading
+        const response = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body });
         const result = await response.json();
         const base64 = result.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
-        if (base64 && imgEl) imgEl.src = `data:image/png;base64,${base64}`;
-    } catch (e) { console.error(e); }
-}
 
-document.addEventListener('DOMContentLoaded', generateSingleImage(visualData[0]));
-</script>
+        if (base64 && imgEl) {
+          imgEl.src = `data:image/png;base64,${base64}`;
+          // Immediate Rendering: no transitions
+        }
+      } catch (e) { console.error(e); }
+    }
+
+    async function runImageGeneration() {
+      // If no apiKey, skip quietly (still valid as a template)
+      if(!apiKey) return;
+      if (typeof visualData !== "undefined" && visualData.length > 0) {
+        await Promise.all(visualData.map(item => generateSingleImage(item)));
+      }
+    }
+
+    function downloadPage() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], {type: "text/html"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = document.title + ".html";
+      a.click();
+    }
+
+    // ===== Native Visualization (Canvas) =====
+    const canvas = document.getElementById("viz");
+    const ctx = canvas.getContext("2d");
+    let W = canvas.width, H = canvas.height;
+
+    function resizeCanvasToDisplaySize(){
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const w = Math.floor(rect.width * dpr);
+      const h = Math.floor(rect.height * dpr);
+      if(canvas.width !== w || canvas.height !== h){
+        canvas.width = w; canvas.height = h;
+      }
+      W = canvas.width; H = canvas.height;
+    }
+
+    const entropyEl = document.getElementById("entropy");
+    const entropyValEl = document.getElementById("entropyVal");
+
+    let mouse = {x:0, y:0};
+    window.addEventListener("mousemove", (e)=>{
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      mouse.x = (e.clientX - r.left) * dpr;
+      mouse.y = (e.clientY - r.top) * dpr;
+    });
+
+    const N = 80;
+    const pts = Array.from({length:N}, ()=>({
+      x: Math.random()*W,
+      y: Math.random()*H,
+      vx: (Math.random()-.5)*1.2,
+      vy: (Math.random()-.5)*1.2,
+      r: 1 + Math.random()*2.4
+    }));
+
+    function draw(){
+      resizeCanvasToDisplaySize();
+      const e = parseFloat(entropyEl.value);
+      entropyValEl.textContent = e.toFixed(2);
+
+      ctx.clearRect(0,0,W,H);
+
+      // background wash
+      const g = ctx.createRadialGradient(W*0.2,H*0.2,10,W*0.5,H*0.5,Math.max(W,H));
+      g.addColorStop(0, "rgba(145,255,224,0.10)");
+      g.addColorStop(0.5, "rgba(160,120,255,0.08)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0,0,W,H);
+
+      // update points
+      const speed = 0.6 + e*2.2;
+      for(const p of pts){
+        p.x += p.vx * speed;
+        p.y += p.vy * speed;
+
+        // gentle pull toward mouse when close
+        const dx = mouse.x - p.x, dy = mouse.y - p.y;
+        const dist = Math.hypot(dx,dy);
+        if(dist < 180){
+          p.vx += (dx/(dist+0.001))*0.003;
+          p.vy += (dy/(dist+0.001))*0.003;
+        }
+
+        // edges
+        if(p.x<0||p.x>W) p.vx*=-1;
+        if(p.y<0||p.y>H) p.vy*=-1;
+      }
+
+      // connections
+      for(let i=0;i<N;i++){
+        for(let j=i+1;j<N;j++){
+          const a = pts[i], b = pts[j];
+          const dx = a.x-b.x, dy=a.y-b.y;
+          const d = Math.hypot(dx,dy);
+          const link = 90 - e*30;
+          if(d < link){
+            const alpha = (1 - d/link) * (0.22 + e*0.12);
+            ctx.strokeStyle = `rgba(145,255,224,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x,a.y);
+            ctx.lineTo(b.x,b.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // points
+      for(const p of pts){
+        const glow = 0.25 + e*0.25;
+        ctx.fillStyle = `rgba(255,255,255,${0.55})`;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(160,120,255,${glow})`;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r*2.2,0,Math.PI*2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    entropyEl.addEventListener("input", ()=>{ /* live update via draw loop */ });
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      applySeed();
+      runImageGeneration();
+      draw();
+    });
+  </script>
 </body>
 </html>
